@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ഇന്ത്യൻ ഭൂമിശാസ്ത്രം — കൈയെഴുത്തു പഠനക്കുറിപ്പുകൾ (Indian Geography Notes)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 12mm 14mm 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: "Nirmala UI", "Noto Sans Malayalam", "Kartika", "Manjari", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .page-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .cover {
+      background: #fffef9;
+      border: 1.5px solid #cbd5e1;
+      border-left: 8px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+    }
+    .cover h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .cover p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+    }
+    .chapter {
+      background: #fffef9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.05);
+      page-break-inside: avoid;
+    }
+    .chapter-header {
+      background: #eff6ff;
+      border-bottom: 2px solid #93c5fd;
+      padding: 10px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .chapter-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #1e3a8a;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .notebook-body {
+      position: relative;
+      padding: 14px 20px 16px 46px;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        #e2e8f0 28px
+      );
+    }
+    .notebook-body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 32px;
+      width: 2px;
+      border-left: 1.5px solid #fca5a5;
+      border-right: 1.5px solid #fca5a5;
+    }
+    ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+    li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .hl {
+      background: #fef08a;
+      padding: 0 3px;
+      border-radius: 2px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .ink-red {
+      color: #b91c1c;
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 8px 0;
+      font-size: 12.5px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .trick {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #fefce8;
+      border: 1px dashed #eab308;
+      border-left: 4px solid #eab308;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #422006;
+    }
+    .subhead {
+      margin: 10px 0 4px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: underline;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .chapter {
+        box-shadow: none;
+        break-inside: auto;
+      }
+      .chapter-header, table, .trick {
+        break-inside: avoid;
+      }
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="toolbar no-print">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Save as PDF / Print</button>
+      <button class="btn" onclick="downloadSelf()">⬇️ Download HTML File</button>
+    </div>
+    <section class="cover">
+      <h1>📓 ഇന്ത്യൻ ഭൂമിശാസ്ത്രം — കൈയെഴുത്തു ശൈലിയിലുള്ള പഠനക്കുറിപ്പുകൾ</h1>
+      <p>കേരള PSC &amp; മത്സരപരീക്ഷകൾക്കായുള്ള 13 അധ്യായങ്ങൾ • സമ്പൂർണ്ണ ഹ്രസ്വക്കുറിപ്പുകൾ, പട്ടികകൾ, മെമ്മറി ട്രിക്കുകൾ</p>
+    </section>
+
+    <!-- 1 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>1. ഇന്ത്യ : ഭൂപ്രകൃതി (India: Physiography)</h2>
+        <span class="tag">Basic Geography</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">സ്ഥാനം:</span> <span class="hl">ഉത്തരാർദ്ധഗോളവും പൂർവ്വാർദ്ധഗോളവും</span>.</li>
+          <li><span class="ink-red">അക്ഷാംശം:</span> <span class="hl">8°4' N – 37°6' N</span> (ഇന്ദിരാ പോയിന്റ്: 6°45' N) | <span class="ink-red">രേഖാംശം:</span> <span class="hl">68°7' E – 97°25' E</span>.</li>
+          <li><span class="ink-red">വിസ്തീർണ്ണം:</span> <span class="hl">32,87,263 ച.കി.മീ</span> (ലോക വിസ്തീർണ്ണത്തിന്റെ 2.4%, <strong>7-ാം സ്ഥാനം</strong>; ജനസംഖ്യയിൽ 1-ാം സ്ഥാനം).</li>
+          <li><span class="ink-red">ദൈർഘ്യം:</span> വടക്ക്–തെക്ക് 3,214 കി.മീ | കിഴക്ക്–പടിഞ്ഞാറ് 2,933 കി.മീ | കര അതിർത്തി: 15,200 കി.മീ | തീരദേശം: <span class="hl">7,516.6 കി.മീ</span> (പ്രധാന കര: 6,100 കി.മീ).</li>
+          <li><span class="ink-red">ഉത്തരായനരേഖ (23.5° N):</span> <span class="hl">8 സംസ്ഥാനങ്ങളിലൂടെ</span> — ഗുജറാത്ത്, രാജസ്ഥാൻ, മധ്യപ്രദേശ്, ഛത്തീസ്ഗഡ്, ജാർഖണ്ഡ്, പശ്ചിമ ബംഗാൾ, ത്രിപുര, മിസോറാം.</li>
+          <li><span class="ink-red">IST (82.5° E):</span> GMT + 5:30 മണിക്കൂർ; <span class="hl">മിർസാപൂർ (UP)</span> വഴി — 5 സംസ്ഥാനങ്ങൾ (UP, MP, ഛത്തീസ്ഗഡ്, ഒഡീഷ, ആന്ധ്ര).</li>
+          <li><span class="ink-red">അറ്റങ്ങൾ:</span> വടക്ക് <span class="hl">ഇന്ദിരാ കോൾ</span> (ലഡാക്ക്), തെക്ക് കര <span class="hl">കന്യാകുമാരി</span>, തെക്ക് ദ്വീപ് <span class="hl">ഇന്ദിരാ പോയിന്റ്</span> (ഗ്രേറ്റ് നിക്കോബാർ), കിഴക്ക് <span class="hl">കിബിത്തു</span> (അരുണാചൽ), പടിഞ്ഞാറ് <span class="hl">ഗുഹാർ മോത്തി</span> (ഗുജറാത്ത്).</li>
+          <li><span class="ink-red">കര അതിർത്തി (7 രാജ്യങ്ങൾ):</span> ബംഗ്ലാദേശ് (<span class="hl">4,096.7 കി.മീ — കൂടുതൽ</span>), ചൈന (3,488 — മക്‌മഹോൻ), പാകിസ്ഥാൻ (3,323 — റാഡ്ക്ലിഫ്), നേപ്പാൾ (1,751), മ്യാൻമർ (1,643), ഭൂട്ടാൻ (699), അഫ്ഗാനിസ്ഥാൻ (<span class="hl">106 കി.മീ — കുറവ്, ഡ്യൂറന്റ്</span>).</li>
+        </ul>
+        <div class="trick"><strong>📌 Memory Trick (ഉത്തരായനരേഖ 8 സംസ്ഥാനങ്ങൾ):</strong> "ഗുരു രാമച്ചം ജാപ്പാൻ തിമിംഗലം" → ഗു (ഗുജറാത്ത്), രാ (രാജസ്ഥാൻ), മ (MP), ച്ച (ഛത്തീസ്ഗഡ്), ജാ (ജാർഖണ്ഡ്), പ (പശ്ചിമ ബംഗാൾ), തി (ത്രിപുര), മി (മിസോറാം).</div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>2. സംസ്ഥാനങ്ങളും അവയുടെ സവിശേഷതകളും (States &amp; Features)</h2>
+        <span class="tag">28 States &amp; 8 UTs</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li>ആകെ: <span class="hl">28 സംസ്ഥാനങ്ങളും 8 കേന്ദ്രഭരണ പ്രദേശങ്ങളും</span>.</li>
+          <li><span class="ink-red">വിസ്തീർണ്ണം:</span> വലുത് <span class="hl">രാജസ്ഥാൻ</span> | ചെറുത് <span class="hl">ഗോവ</span> | UT വലുത്: ലഡാക്ക് | ചെറുത്: ലക്ഷദ്വീപ്.</li>
+          <li><span class="ink-red">ജനസംഖ്യ:</span> കൂടുതൽ <span class="hl">ഉത്തർപ്രദേശ്</span> | കുറവ് <span class="hl">സിക്കിം</span> | സാന്ദ്രത കൂടുതൽ: ബിഹാർ (1,106) | കുറവ്: അരുണാചൽ (17).</li>
+          <li><span class="ink-red">സാക്ഷരത &amp; ലിംഗാനുപാതം:</span> 1-ാം സ്ഥാനം <span class="hl">കേരളം</span> | ഭാഷാടിസ്ഥാനത്തിൽ ആദ്യ സംസ്ഥാനം: <span class="hl">ആന്ധ്രാപ്രദേശ് (1953)</span>.</li>
+          <li>കൂടുതൽ തീരദേശം: <span class="hl">ഗുജറാത്ത്</span> (തെക്കേ ഇന്ത്യയിൽ ആന്ധ്ര) | കൂടുതൽ സംസ്ഥാന അതിർത്തി: <span class="hl">ഉത്തർപ്രദേശ് (8 + ഡൽഹി)</span>.</li>
+        </ul>
+        <table>
+          <tr><th>സംസ്ഥാനം</th><th>പ്രധാന സവിശേഷതകൾ / അപരനാമങ്ങൾ</th></tr>
+          <tr><td>മധ്യപ്രദേശ്</td><td>"ഇന്ത്യയുടെ ഹൃദയം", "ടൈഗർ സ്റ്റേറ്റ്", കൂടുതൽ വനവിസ്തൃതി, പന്ന (വജ്രം)</td></tr>
+          <tr><td>ഉത്തർപ്രദേശ്</td><td>ജനസംഖ്യ 1-ാം സ്ഥാനം, "ഇന്ത്യയുടെ പഞ്ചസാരക്കിണ്ണം", ഗോതമ്പ് 1-ാം സ്ഥാനം</td></tr>
+          <tr><td>സിക്കിം</td><td>ഇന്ത്യയിലെ ആദ്യ <span class="hl">സമ്പൂർണ്ണ ജൈവ സംസ്ഥാനം</span>, കാഞ്ചൻജംഗ</td></tr>
+          <tr><td>അരുണാചൽ / മേഘാലയ</td><td>"ഉദയസൂര്യന്റെ നാട്" (അരുണാചൽ) | "മേഘങ്ങളുടെ ആലയം", മൗസിൻറാം (മേഘാലയ)</td></tr>
+          <tr><td>മണിപ്പൂർ / അസം</td><td>ലോക്തക് തടാകം — കെയ്ബുൾ ലാംജാവോ (മണിപ്പൂർ) | മജുലി ദ്വീപ്, കാസിരംഗ (അസം)</td></tr>
+          <tr><td>ഛത്തീസ്ഗഡ് / കേരളം</td><td>"മധ്യേന്ത്യയുടെ നെല്ലറ" (ഛത്തീസ്ഗഡ്) | "സുഗന്ധവ്യഞ്ജനങ്ങളുടെ തോട്ടം" (കേരളം)</td></tr>
+        </table>
+        <div class="trick"><strong>📌 സെവൻ സിസ്റ്റേഴ്‌സ്:</strong> അരുണാചൽ പ്രദേശ്, അസം, മേഘാലയ, നാഗാലാൻഡ്, മണിപ്പൂർ, മിസോറാം, ത്രിപുര (സിക്കിം ഇവയുടെ "ഏക സഹോദരൻ").</div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>3. ഉത്തരപർവ്വത മേഖല (Northern Mountain Region)</h2>
+        <span class="tag">Himalayas</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li>സിന്ധു മുതൽ ബ്രഹ്മപുത്ര വരെ ~2,400 കി.മീ നീളം.</li>
+          <li><span class="ink-red">ട്രാൻസ് ഹിമാലയം:</span> കാരക്കോറം, ലഡാക്ക്, സൻസ്കാർ — <span class="hl">K2 / ഗോഡ്‌വിൻ ഓസ്റ്റിൻ (8,611 മീ)</span> കാരക്കോറത്തിൽ; സിയാച്ചിൻ ഹിമാനി.</li>
+          <li><span class="ink-red">ഹിമാദ്രി (Greater):</span> ഉയരം ~6,000 മീ; എവറസ്റ്റ് (8,848.86 മീ), <span class="hl">കാഞ്ചൻജംഗ (8,586 മീ — സിക്കിം)</span>, നന്ദാദേവി.</li>
+          <li><span class="ink-red">ഹിമാചൽ (Lesser):</span> പിർ പഞ്ചാൽ, ധൗളാധർ; സുഖവാസ കേന്ദ്രങ്ങൾ (ഷിംല, മസൂറി, ഡാർജിലിംഗ്); കശ്മീരിലെ <span class="hl">കരേവാസ്</span> (കുങ്കുമപ്പൂവ്).</li>
+          <li><span class="ink-red">ശിവാലിക് (Outer):</span> ഏറ്റവും പ്രായം കുറഞ്ഞ നിര; താഴ്‌വരകൾ <span class="hl">ഡൂണുകൾ</span> (ഉദാ: ഡെറാഡൂൺ).</li>
+          <li><span class="ink-red">പൂർവ്വാഞ്ചൽ:</span> പാട്കായ് ബം, നാഗാ, മണിപ്പൂർ, മിസോ കുന്നുകൾ.</li>
+          <li><span class="ink-red">പ്രാദേശിക വിഭജനം:</span> പഞ്ചാബ് (സിന്ധു–സത്‌ലജ്), കുമയൂൺ (സത്‌ലജ്–കാളി), <span class="hl">നേപ്പാൾ (കാളി–ടീസ്ത, നീളം കൂടുതൽ)</span>, അസം (ടീസ്ത–ദിഹാങ്).</li>
+        </ul>
+        <table>
+          <tr><th>പ്രധാന ചുരം</th><th>പ്രദേശം</th><th>ബന്ധിപ്പിക്കുന്ന സ്ഥലങ്ങൾ</th></tr>
+          <tr><td><span class="hl">സോജില</span></td><td>ലഡാക്ക്</td><td>ശ്രീനഗർ – ലേ</td></tr>
+          <tr><td><span class="hl">ബനിഹാൽ</span></td><td>ജമ്മു &amp; കശ്മീർ</td><td>ജമ്മു – ശ്രീനഗർ (ജവഹർ ടണൽ)</td></tr>
+          <tr><td><span class="hl">റോഹ്താങ് / ഷിപ്കില</span></td><td>ഹിമാചൽ പ്രദേശ്</td><td>കുളു–ലാഹൗൾ (അടൽ ടണൽ) / സത്‌ലജ് പ്രവേശനം</td></tr>
+          <tr><td><span class="hl">നാഥുല &amp; ജെലപ്ല</span></td><td>സിക്കിം</td><td>ഇന്ത്യ – ചൈന (ടിബറ്റ്) | ബോംഡില (അരുണാചൽ)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>4. നദികൾ (Rivers of India)</h2>
+        <span class="tag">Drainage System</span>
+      </div>
+      <div class="notebook-body">
+        <div class="subhead">A. ഹിമാലയൻ നദികൾ (വറ്റാത്ത നദികൾ)</div>
+        <ul>
+          <li><span class="ink-red">സിന്ധു:</span> ഉത്ഭവം ബോഖർ ചു ഹിമാനി; പഞ്ചനദികൾ — ഝലം, <span class="hl">ചെനാബ് (വലിയ പോഷകനദി)</span>, രവി, ബിയാസ് (പൂർണ്ണമായും ഇന്ത്യയിൽ), സത്‌ലജ്; 1960 സിന്ധു നദീജല കരാർ.</li>
+          <li><span class="ink-red">ഗംഗ (2,525 കി.മീ):</span> ഉത്ഭവം ഗംഗോത്രി (ഭാഗീരഥി) + അളകനന്ദ (<span class="hl">ദേവപ്രയാഗിൽ</span> ഗംഗയാകുന്നു). ബംഗ്ലാദേശിൽ <span class="hl">പത്മ</span>. പോഷകനദികൾ: <span class="hl">യമുന (വലുത്)</span>, കോസി (ബിഹാറിന്റെ ദുഃഖം), ദാമോദർ (ബംഗാളിന്റെ ദുഃഖം), സോൺ.</li>
+          <li><span class="ink-red">ബ്രഹ്മപുത്ര:</span> ചെമയുങ്ഡുങ് ഹിമാനി; ടിബറ്റിൽ <span class="hl">സാങ്‌പോ</span>, അരുണാചലിൽ ദിഹാങ്, ബംഗ്ലാദേശിൽ ജമുന; ലോകത്തിലെ വലിയ നദീജന്യ ദ്വീപ് <span class="hl">മജുലി</span>; സുന്ദർബൻസ് ഡെൽറ്റ.</li>
+        </ul>
+        <div class="subhead">B. ഉപദ്വീപീയ നദികൾ</div>
+        <ul>
+          <li><span class="ink-red">കിഴക്കോട്ടൊഴുകുന്നവ (ഡെൽറ്റ):</span> മഹാനദി (ഹിരാക്കുഡ്), <span class="hl">ഗോദാവരി (ദക്ഷിണ ഗംഗ — 1,465 കി.മീ, നാസിക്)</span>, കൃഷ്ണ (മഹാബലേശ്വർ, തുംഗഭദ്ര), <span class="hl">കാവേരി (അർദ്ധഗംഗ, തലക്കാവേരി, ശിവസമുദ്രം)</span>.</li>
+          <li><span class="ink-red">പടിഞ്ഞാറോട്ടൊഴുകുന്നവ (അഴിമുഖം):</span> <span class="hl">നർമ്മദ</span> (അമർകണ്ടക്, ധുവാന്ധർ) &amp; <span class="hl">താപ്തി</span> (ഭ്രംശതാഴ്‌വരയിലൂടെ); <span class="hl">മാഹി</span> (ഉത്തരായനരേഖയെ 2 തവണ മുറിക്കുന്നു); <span class="hl">ലൂണി</span> (ഉൾനാടൻ നദി).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>5. ഉത്തരമഹാസമതലം (Northern Great Plains)</h2>
+        <span class="tag">Alluvial Plains</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li>സിന്ധു–ഗംഗ–ബ്രഹ്മപുത്ര നദികളുടെ <span class="hl">എക്കൽ മണ്ണ്</span> നിക്ഷേപത്താൽ രൂപപ്പെട്ടു (~7 ലക്ഷം ച.കി.മീ, നീളം 2,400 കി.മീ).</li>
+          <li><span class="ink-red">ഭാബർ:</span> ശിവാലിക്കിന്റെ താഴ്‌വരയിൽ ഉരുളൻ കല്ലുകൾ (8–16 കി.മീ); നദികൾ അപ്രത്യക്ഷമാകുന്നു (കൃഷിക്ക് അനുയോജ്യമല്ല).</li>
+          <li><span class="ink-red">ടെറായ്:</span> നദികൾ വീണ്ടും പ്രത്യക്ഷപ്പെടുന്ന ചതുപ്പും വനവും നിറഞ്ഞ പ്രദേശം.</li>
+          <li><span class="ink-red">ഭംഗർ:</span> പഴയ എക്കൽ മണ്ണ് — <span class="hl">കങ്കർ (Kankar)</span> തരികൾ കാണപ്പെടുന്നു.</li>
+          <li><span class="ink-red">ഖാദർ:</span> എല്ലാ വർഷവും നിക്ഷേപിക്കപ്പെടുന്ന <span class="hl">പുതിയ എക്കൽ മണ്ണ്</span> (ഏറ്റവും ഫലഭൂയിഷ്ഠം).</li>
+          <li><span class="ink-red">പ്രാദേശിക വിഭജനം:</span> പഞ്ചാബ്–ഹരിയാന സമതലം (<span class="hl">ദോവാബുകൾ</span> — ബിസ്റ്റ്, ബാരി, രെച്ച്ന, ചജ്, സിന്ധ് സാഗർ), രാജസ്ഥാൻ സമതലം (താർ മരുഭൂമി, ബാർക്കാനുകൾ, സാംഭാർ), ഗംഗാ സമതലം, ബ്രഹ്മപുത്ര സമതലം.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>6. ഉപദ്വീപീയ പീഠഭൂമി (Peninsular Plateau)</h2>
+        <span class="tag">Oldest Landmass</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="hl">ഗോണ്ട്വാന ലാൻഡിന്റെ</span> ഭാഗം; ഇന്ത്യയിലെ ഏറ്റവും പഴക്കമേറിയതും വലുതുമായ ത്രികോണാകൃതിയിലുള്ള ഭൂവിഭാഗം.</li>
+          <li><span class="ink-red">മധ്യഉന്നതതടം:</span> മാൾവാ പീഠഭൂമി, ബുന്ദേൽഖണ്ഡ്, <span class="hl">ഛോട്ടാനാഗ്പൂർ പീഠഭൂമി ("ഇന്ത്യയുടെ റൂർ")</span>.</li>
+          <li><span class="ink-red">ഡെക്കാൻ പീഠഭൂമി:</span> നർമ്മദയ്ക്ക് തെക്ക്; ബസാൾട്ട് ലാവ മേഖലയായ ഡെക്കാൻ ട്രാപ്പിൽ <span class="hl">കറുത്ത മണ്ണ് (Regur)</span> കാണപ്പെടുന്നു.</li>
+          <li><span class="ink-red">മേഘാലയ പീഠഭൂമി:</span> <span class="hl">ഗാരോ, ഖാസി, ജയന്തിയ</span> കുന്നുകൾ (മാൾഡ വിടവ് വഴി വേർപെടുന്നു).</li>
+          <li><span class="ink-red">ആരവല്ലി:</span> ഏറ്റവും പഴക്കമുള്ള മടക്കുപർവ്വതം; കൊടുമുടി <span class="hl">ഗുരുശിഖർ (1,722 മീ)</span>.</li>
+          <li><span class="ink-red">വിന്ധ്യ – സത്പുര:</span> സത്പുര ബ്ലോക്ക് പർവ്വതം; കൊടുമുടി <span class="hl">ധൂപ്ഗഢ് (1,350 മീ)</span>.</li>
+          <li><span class="ink-red">പശ്ചിമഘട്ടം (സഹ്യാദ്രി):</span> 1,600 കി.മീ; കൊടുമുടി <span class="hl">ആനമുടി (2,695 മീ)</span>; ചുരങ്ങൾ — താൽഘട്ട്, ഭോർഘട്ട്, പാലക്കാട്, ചെങ്കോട്ട.</li>
+          <li><span class="ink-red">പൂർവ്വഘട്ടം &amp; നീലഗിരി:</span> പൂർവ്വഘട്ടത്തിൽ <span class="hl">ജിന്ധഗഡ (1,690 മീ)</span>; നീലഗിരി സംഗമസ്ഥാനത്ത് <span class="hl">ദൊഡ്ഡബെട്ട (2,637 മീ)</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>7. തീരദേശവും ദ്വീപുകളും (Coastal Plains &amp; Islands)</h2>
+        <span class="tag">Coasts &amp; Islands</span>
+      </div>
+      <div class="notebook-body">
+        <table>
+          <tr><th>പടിഞ്ഞാറൻ തീരം</th><th>കിഴക്കൻ തീരം</th></tr>
+          <tr><td>നിമജ്ജന തീരം; വീതി കുറവ്; അഴിമുഖങ്ങളും കായലുകളും</td><td>ഉത്ഥിത തീരം; വീതി കൂടുതൽ; വലിയ ഡെൽറ്റകൾ</td></tr>
+          <tr><td>കച്ച്–കത്തിയവാർ, കൊങ്കൺ, കാനറ, <span class="hl">മലബാർ</span></td><td>ഉത്കൽ, വടക്കൻ സർക്കാർ, <span class="hl">കോറമാണ്ടൽ</span></td></tr>
+        </table>
+        <ul>
+          <li><span class="ink-red">തടാകങ്ങൾ/കായലുകൾ:</span> <span class="hl">ചിൽക്ക</span> (ഒഡീഷ — വലിയ ഉപ്പുതടാകം), പുലിക്കാട്ട്, കൊല്ലേരു, <span class="hl">വേമ്പനാട്</span> (നീളം കൂടിയത്).</li>
+          <li><span class="ink-red">ആൻഡമാൻ &amp; നിക്കോബാർ (572 ദ്വീപുകൾ):</span> തലസ്ഥാനം ശ്രീ വിജയപുരം (പോർട്ട് ബ്ലെയർ); <span class="hl">10° ചാനൽ</span> വേർതിരിക്കുന്നു; കൊടുമുടി <span class="hl">സാഡിൽ പീക്ക്</span>; ഏക സജീവ അഗ്നിപർവ്വതം <span class="hl">ബാരൻ ദ്വീപ്</span>.</li>
+          <li><span class="ink-red">ലക്ഷദ്വീപ് (36 പവിഴദ്വീപുകൾ):</span> തലസ്ഥാനം <span class="hl">കവരത്തി</span>; വലുത് <span class="hl">ആന്ത്രോത്ത്</span>; <span class="hl">9° ചാനൽ</span> (മിനിക്കോയ്–ലക്ഷദ്വീപ്), <span class="hl">8° ചാനൽ</span> (മിനിക്കോയ്–മാലദ്വീപ്).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>8. കാലാവസ്ഥ (Climate of India)</h2>
+        <span class="tag">Monsoon &amp; Seasons</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li>ഇന്ത്യയുടെ കാലാവസ്ഥ: <span class="hl">ഉഷ്ണമേഖലാ മൺസൂൺ</span> ('മൗസിം' എന്ന അറബി പദം).</li>
+          <li><span class="ink-red">ശൈത്യകാലം (ഡിസം–ഫെബ്രു):</span> ദ്രാസ് തണുപ്പുള്ള പ്രദേശം; <span class="hl">പടിഞ്ഞാറൻ അസ്വസ്ഥതകൾ</span> ഉത്തരേന്ത്യയിൽ ശൈത്യകാല മഴ നൽകുന്നു.</li>
+          <li><span class="ink-red">വേനൽക്കാലം (മാർച്ച്–മെയ്):</span> <span class="hl">ലൂ</span> (ഉത്തരേന്ത്യൻ ഉഷ്ണക്കാറ്റ്); പ്രീ-മൺസൂൺ — <span class="hl">മാമ്പഴമഴ</span> (കേരളം), <span class="hl">ബ്ലോസം ഷവർ</span> (കർണാടക), <span class="hl">കാൽബൈശാഖി</span> (ബംഗാൾ/അസം).</li>
+          <li><span class="ink-red">തെക്കുപടിഞ്ഞാറൻ മൺസൂൺ (ജൂൺ–സെപ്റ്റം):</span> ~75% മഴ; ജൂൺ 1-ന് കേരളത്തിൽ; അറബിക്കടൽ &amp; ബംഗാൾ ഉൾക്കടൽ ശാഖകൾ. കൂടുതൽ മഴ <span class="hl">മൗസിൻറാം (മേഘാലയ)</span>; കുറവ് ലേ &amp; ജയ്‌സാൽമീർ.</li>
+          <li><span class="ink-red">വടക്കുകിഴക്കൻ മൺസൂൺ (ഒക്ടോ–നവം):</span> ഒക്ടോബർ ചൂട്; <span class="hl">തമിഴ്‌നാട് തീരത്ത് (കോറമാണ്ടൽ)</span> കൂടുതൽ മഴ.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>9. സ്വാഭാവിക സസ്യപ്രകൃതി (Natural Vegetation)</h2>
+        <span class="tag">Forests &amp; Conservation</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">നിത്യഹരിത വനങ്ങൾ (&gt;200 സെ.മീ മഴ):</span> പശ്ചിമഘട്ടം, NE ഇന്ത്യ, A&amp;N — ഈട്ടി, മഹാഗണി, എബണി, റബ്ബർ.</li>
+          <li><span class="ink-red">ഇലപൊഴിയും വനങ്ങൾ (70–200 സെ.മീ):</span> <span class="hl">ഇന്ത്യയിൽ ഏറ്റവും കൂടുതൽ</span> — തേക്ക്, സാൽ, ചന്ദനം, മുള.</li>
+          <li><span class="ink-red">മുൾക്കാടുകൾ (&lt;70 സെ.മീ):</span> രാജസ്ഥാൻ, ഗുജറാത്ത് — കള്ളിച്ചെടി, അക്കേഷ്യ, ഈന്തപ്പന.</li>
+          <li><span class="ink-red">പർവ്വത വനങ്ങൾ:</span> പൈൻ, ദേവദാരു, സിൽവർ ഫിർ, ആൽപൈൻ പുൽമേടുകൾ.</li>
+          <li><span class="ink-red">കണ്ടൽക്കാടുകൾ:</span> <span class="hl">സുന്ദർബൻസ്</span> (പശ്ചിമ ബംഗാൾ 1-ാം സ്ഥാനം), ഭിതർകണിക (ഒഡീഷ).</li>
+          <li>കൂടുതൽ വനവിസ്തൃതി: <span class="hl">മധ്യപ്രദേശ്</span> (ശതമാനത്തിൽ: മിസോറാം) | ആദ്യ ദേശീയോദ്യാനം: <span class="hl">ജിം കോർബറ്റ് (1936)</span> | പ്രോജക്ട് ടൈഗർ: 1973 | ചിപ്കോ: 1973 (സുന്ദർലാൽ ബഹുഗുണ).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>10. കൃഷി (Agriculture)</h2>
+        <span class="tag">Crops &amp; Revolutions</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">ഖാരിഫ് (ജൂൺ–സെപ്റ്റം):</span> നെല്ല്, പരുത്തി, ചണം, ചോളം, കരിമ്പ് | <span class="ink-red">റാബി (ഒക്ടോ–മാർച്ച്):</span> ഗോതമ്പ്, ബാർലി, കടുക്, കടല | <span class="ink-red">സൈദ് (മാർച്ച്–ജൂൺ):</span> തണ്ണിമത്തൻ, വെള്ളരി.</li>
+          <li><span class="ink-red">മുന്നിൽ നിൽക്കുന്ന സംസ്ഥാനങ്ങൾ:</span> നെല്ല് &amp; ചണം (<span class="hl">പശ്ചിമ ബംഗാൾ</span>), ഗോതമ്പ് &amp; കരിമ്പ് (<span class="hl">UP</span>), പരുത്തി (<span class="hl">ഗുജറാത്ത്</span>), തേയില (<span class="hl">അസം</span>), കാപ്പി (<span class="hl">കർണാടക</span>), റബ്ബർ &amp; ഏലം (<span class="hl">കേരളം</span>).</li>
+          <li><span class="ink-red">കാർഷിക വിപ്ലവങ്ങൾ:</span> <span class="hl">ഹരിത</span> (എം.എസ്. സ്വാമിനാഥൻ), <span class="hl">ധവള</span> (വർഗീസ് കുര്യൻ), നീല (മത്സ്യം), മഞ്ഞ (എണ്ണക്കുരു), സുവർണ്ണ (തേൻ/പഴം), വെള്ളി (മുട്ട), പിങ്ക് (ചെമ്മീൻ/സവാള), വട്ടം (ഉരുളക്കിഴങ്ങ്).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>11. ധാതുക്കളും വ്യവസായവും (Minerals &amp; Industries)</h2>
+        <span class="tag">Minerals &amp; Steel</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">ധാതുക്കൾ:</span> ഇരുമ്പയിര് (ഒഡീഷ, <span class="hl">ബൈലാഡില</span>, കുദ്രേമുഖ്); ബോക്സൈറ്റ് (ഒഡീഷ); മാംഗനീസ് (MP ബാലാഘട്ട്); ചെമ്പ് (മലഞ്ജ്‌ഖണ്ഡ്, <span class="hl">ഖേത്രി</span>); സ്വർണ്ണം (<span class="hl">കോലാർ, ഹുട്ടി</span>); വജ്രം (<span class="hl">പന്ന</span>); മൈക്ക (നെല്ലൂർ); യുറേനിയം (<span class="hl">ജാദുഗുഡ</span>); തോറിയം (<span class="hl">കേരളം — മോണോസൈറ്റ്</span>).</li>
+          <li><span class="ink-red">ഉരുക്ക് വ്യവസായം:</span> <span class="hl">TISCO (1907)</span>; 2-ാം പദ്ധതി — <span class="hl">ഭിലായ്</span> (റഷ്യ), <span class="hl">റൂർക്കേല</span> (ജർമ്മനി), <span class="hl">ദുർഗാപൂർ</span> (UK); ബൊക്കാറോ (റഷ്യ).</li>
+          <li><span class="ink-red">വസ്ത്ര &amp; IT കേന്ദ്രങ്ങൾ:</span> മുംബൈ (കോട്ടണോപോളിസ്), <span class="hl">അഹമ്മദാബാദ്</span> (ഇന്ത്യയുടെ മാഞ്ചസ്റ്റർ), കാൺപൂർ (വടക്ക്), <span class="hl">കോയമ്പത്തൂർ</span> (തെക്ക്), <span class="hl">ബെംഗളൂരു</span> (സിലിക്കൺ വാലി).</li>
+        </ul>
+        <div class="trick"><strong>📌 ഉരുക്കുശാല കോഡ്:</strong> ഭീരു (ഭിലായ്–റഷ്യ), റൂജ (റൂർക്കേല–ജർമ്മനി), ദുബ്രി (ദുർഗാപൂർ–ബ്രിട്ടൻ).</div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>12. ഊർജ്ജസ്രോതസ്സുകൾ (Energy Sources)</h2>
+        <span class="tag">Conventional &amp; Renewable</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">കൽക്കരി:</span> ആന്ത്രസൈറ്റ് (ഉന്നതം), ബിറ്റുമിനസ് (കൂടുതൽ), ലിഗ്നൈറ്റ് (<span class="hl">നെയ്‌വേലി</span>); ഖനികൾ — <span class="hl">ഝാരിയ</span> (വലുത്), <span class="hl">റാണിഗഞ്ച്</span> (പഴക്കമുള്ളത്).</li>
+          <li><span class="ink-red">പെട്രോളിയം:</span> ആദ്യ എണ്ണക്കിണർ <span class="hl">ദിഗ്‌ബോയ് (1889)</span>; കൂടുതൽ ഉൽപ്പാദനം <span class="hl">മുംബൈ ഹൈ</span>, അങ്കലേശ്വർ, KG ബേസിൻ.</li>
+          <li><span class="ink-red">ജലവൈദ്യുതി:</span> ഡാർജിലിംഗ് (1897), <span class="hl">ശിവസമുദ്രം (1902)</span>; ഉയരമുള്ള അണക്കെട്ട് <span class="hl">തെഹ്‌രി</span> (ഭാഗീരഥി).</li>
+          <li><span class="ink-red">ആണവോർജ്ജം:</span> ആദ്യ നിലയം <span class="hl">താരാപ്പൂർ (1969)</span>; റാവത്ത്‌ഭട്ട, കൽപ്പാക്കം, <span class="hl">കൂടംകുളം</span>, നറോറ, കാക്രപ്പാറ, കൈഗ.</li>
+          <li><span class="ink-red">പുനരുപയോഗ ഊർജ്ജം:</span> ഭാഡ്‌ല സോളാർ പാർക്ക്, <span class="hl">CIAL</span> (സോളാർ എയർപോർട്ട്), മുപ്പന്തൽ (കാറ്റ്), <span class="hl">പൂഗ താഴ്‌വര</span> (ഭൗമതാപം).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <h2>13. റോഡ് - ജല - റെയിൽ - വ്യോമ ഗതാഗത സംവിധാനങ്ങൾ</h2>
+        <span class="tag">Transport Systems</span>
+      </div>
+      <div class="notebook-body">
+        <ul>
+          <li><span class="ink-red">റോഡ്:</span> സുവർണ്ണ ചതുഷ്കോണം (ഡൽഹി–മുംബൈ–ചെന്നൈ–കൊൽക്കത്ത); N-S &amp; E-W ഇടനാഴികൾ സംഗമിക്കുന്നത് <span class="hl">ഝാൻസി</span>യിൽ. നീളം കൂടിയ NH: <span class="hl">NH 44</span> | ചെറുത്: NH 548 / NH 118 (PSC: NH 47A) | ഉയരമുള്ള റോഡ്: <span class="hl">ഉംലിംഗ് ലാ</span> (BRO).</li>
+          <li><span class="ink-red">റെയിൽ:</span> ആദ്യ ട്രെയിൻ <span class="hl">1853 ഏപ്രിൽ 16</span> (മുംബൈ–താനെ); <span class="hl">18 സോണുകൾ</span>; നീളമുള്ള പ്ലാറ്റ്‌ഫോം <span class="hl">ഹൂബ്ലി</span>; ഉയരമുള്ള പാലം <span class="hl">ചെനാബ്</span>; ആദ്യ മെട്രോ കൊൽക്കത്ത (1984); ആദ്യ വാട്ടർ മെട്രോ കൊച്ചി.</li>
+          <li><span class="ink-red">ജലം:</span> NW-1 (ഗംഗ: പ്രയാഗ്‌രാജ്–ഹാൽദിയ, 1,620 കി.മീ), NW-2 (ബ്രഹ്മപുത്ര), NW-3 (കൊല്ലം–കോട്ടപ്പുറം). 13 പ്രധാന തുറമുഖങ്ങൾ — കാണ്ട്‌ല (വേലിയേറ്റം), മുംബൈ (വലുത്), വിശാഖപട്ടണം (ആഴമുള്ളത്), ചെന്നൈ (പഴയ കൃത്രിമം), <span class="hl">കൊച്ചി</span> (അറബിക്കടലിന്റെ റാണി).</li>
+          <li><span class="ink-red">വ്യോമം:</span> ആദ്യ വിമാനം <span class="hl">1911</span> (അലഹബാദ്–നൈനി); UDAN പദ്ധതി; കേരളത്തിൽ 4 അന്താരാഷ്ട്ര വിമാനത്താവളങ്ങൾ (തിരുവനന്തപുരം, കൊച്ചി, കോഴിക്കോട്, കണ്ണൂർ).</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <script>
+    function downloadSelf() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Indian_Geography_Handwritten_Notes_ML.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }
+  </script>
+</body>
+</html>
