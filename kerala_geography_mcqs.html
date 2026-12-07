@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>കേരള ഭൂമിശാസ്ത്രം — PSC 10th Prelims Q&amp;As &amp; 25 MCQs</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Nirmala UI", "Noto Sans Malayalam", "Kartika", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .header {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid #0f766e;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 4px 0; font-size: 19px; color: #115e59; }
+    .header p { margin: 0; font-size: 12.5px; color: #475569; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #0f766e; border-color: #0f766e; color: #ffffff; }
+    .score-pill {
+      margin-left: auto;
+      background: #ccfbf1;
+      color: #115e59;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section-title { font-size: 16px; font-weight: 700; color: #115e59; margin: 18px 0 10px 0; }
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .q-title { font-weight: 700; margin-bottom: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .opt {
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .qa-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .qa-row { padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .qa-row:last-child { border-bottom: none; }
+    .ans-pill {
+      display: inline-block;
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hide-ans .ans-pill:not(.shown) { color: transparent; background: #cbd5e1; user-select: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .hide-ans .ans-pill:not(.shown) { color: #0f172a; background: #fef08a; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>🎯 കേരള ഭൂമിശാസ്ത്രം — 25 LDC MCQs &amp; 50 10th Prelims Q&amp;As</h1>
+      <p>ഇന്ററാക്ടീവ് പ്രാക്ടീസ് ക്വിസ് + ആവർത്തിച്ച വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</p>
+      <div class="controls no-print">
+        <button class="btn" onclick="resetQuiz()">🔄 Reset MCQs</button>
+        <button class="btn" id="toggleAnsBtn" onclick="toggleHideAnswers()">🙈 Hide Q&amp;A Answers: OFF</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Save as PDF</button>
+        <button class="btn" onclick="downloadSelf()">⬇️ Download HTML</button>
+        <span class="score-pill" id="scorePill">Score: 0 / 0</span>
+      </div>
+    </header>
+
+    <div class="section-title">ഭാഗം A: 25 Practice MCQs (Kerala PSC LDC)</div>
+    <div id="mcqContainer"></div>
+
+    <div class="section-title">ഭാഗം B: 50 ആവർത്തിച്ച 10th Prelims വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</div>
+    <div class="qa-box" id="qaContainer"></div>
+  </div>
+
+  <script>
+    const mcqs = [
+      ["കേരളത്തിലെ 14 ജില്ലകളിൽ വനമില്ലാത്ത ഏക ജില്ല ഏത്?", ["കൊല്ലം", "ആലപ്പുഴ", "എറണാകുളം", "തൃശൂർ"], 1],
+      ["കേരളത്തിൽ ഏറ്റവും കൂടുതൽ നദികൾ ഒഴുകുന്ന ജില്ല ഏത്?", ["ഇടുക്കി", "പാലക്കാട്", "കാസർഗോഡ്", "കണ്ണൂർ"], 2],
+      ["'ദക്ഷിണ ഭാഗീരഥി' എന്നറിയപ്പെടുന്ന കേരളത്തിലെ നദി ഏത്?", ["പെരിയാർ", "ഭാരതപ്പുഴ", "പമ്പ", "ചാലിയാർ"], 2],
+      ["കബനി നദി കേരളത്തിലെ ഏത് ജില്ലയിലൂടെയാണ് ഒഴുകുന്നത്?", ["പാലക്കാട്", "ഇടുക്കി", "വയനാട്", "കണ്ണൂർ"], 2],
+      ["കേരളത്തിലെ ഏറ്റവും വലിയ ശുദ്ധജല തടാകമായ ശാസ്താംകോട്ട കായൽ ഏത് ജില്ലയിലാണ്?", ["ആലപ്പുഴ", "കൊല്ലം", "കോട്ടയം", "തൃശൂർ"], 1],
+      ["കേരളത്തിൽ ഏറ്റവും കൂടുതൽ മഴ ലഭിക്കുന്ന പ്രദേശം ഏത്?", ["മറയൂർ", "നേര്യമംഗലം", "ചിന്നാർ", "കട്ടപ്പന"], 1],
+      ["'കേരളത്തിന്റെ ചിറാപുഞ്ചി' എന്നറിയപ്പെടുന്ന നേര്യമംഗലം ഏത് ജില്ലയിലാണ്?", ["ഇടുക്കി", "വയനാട്", "എറണാകുളം", "പത്തനംതിട്ട"], 2],
+      ["നീലഗിരി വരയാടുകളുടെ സംരക്ഷണത്തിനായി സ്ഥാപിച്ച കേരളത്തിലെ ആദ്യ ദേശീയോദ്യാനം?", ["സൈലന്റ് വാലി", "ഇരവികുളം", "പെരിയാർ", "പാമ്പാടും ഷോല"], 1],
+      ["സൈലന്റ് വാലി ദേശീയോദ്യാനത്തിലൂടെ ഒഴുകുന്ന നദി ഏത്?", ["ഭവാനി", "കുന്തിപ്പുഴ", "കബനി", "പമ്പ"], 1],
+      ["കേരളത്തിലെ ഏറ്റവും ചെറിയ ദേശീയോദ്യാനം ഏത്?", ["മതികെട്ടാൻ ഷോല", "ആനമുടി ഷോല", "പാമ്പാടും ഷോല", "ഇരവികുളം"], 2],
+      ["തട്ടേക്കാട് പക്ഷിസങ്കേതം ആരുടെ പേരിലാണ് അറിയപ്പെടുന്നത്?", ["ഇന്ദുചൂഡൻ", "സലിം അലി", "എം.എസ്. സ്വാമിനാഥൻ", "ജവഹർലാൽ നെഹ്‌റു"], 1],
+      ["കേരള വനഗവേഷണ കേന്ദ്രം (KFRI) സ്ഥിതി ചെയ്യുന്നത് എവിടെ?", ["മണ്ണുത്തി", "പീച്ചി", "വെള്ളായണി", "കുമരകം"], 1],
+      ["കേന്ദ്ര കിഴങ്ങുവർഗ്ഗ ഗവേഷണ കേന്ദ്രം (CTCRI) സ്ഥിതി ചെയ്യുന്നത് എവിടെ?", ["കാസർഗോഡ്", "കോഴിക്കോട്", "ശ്രീകാര്യം", "കോട്ടയം"], 2],
+      ["പന്നിയൂർ (കണ്ണൂർ) ഏത് വിളയുടെ ഗവേഷണ കേന്ദ്രത്തിന് പ്രശസ്തമാണ്?", ["ഏലം", "റബ്ബർ", "കുരുമുളക്", "കൈതച്ചക്ക"], 2],
+      ["ചേർത്തല (ആലപ്പുഴ) ഏത് ധാതുവിന്റെ നിക്ഷേപത്തിന് പ്രശസ്തമാണ്?", ["ഇൽമനൈറ്റ്", "സിലിക്ക മണൽ", "കളിമണ്ണ്", "സ്വർണ്ണം"], 1],
+      ["കേരളത്തിലെ ആദ്യ ജലവൈദ്യുത പദ്ധതിയായ പള്ളിവാസൽ (1940) ഏത് നദിയിലാണ്?", ["പമ്പ", "മുതിരപ്പുഴ", "ചാലക്കുടിപ്പുഴ", "കുറ്റ്യാടി"], 1],
+      ["കായംകുളം താപവൈദ്യുത നിലയം ഏത് പൊതുമേഖലാ സ്ഥാപനത്തിന്റെ നിയന്ത്രണത്തിലാണ്?", ["KSEB", "NTPC", "NHPC", "BHEL"], 1],
+      ["കേരളത്തിലെ ആദ്യത്തെ വലിയ ഫ്ലോട്ടിംഗ് സോളാർ പവർ പ്ലാന്റ് എവിടെയാണ്?", ["ഇടുക്കി", "ബാണാസുര സാഗർ", "മലമ്പുഴ", "നെയ്യാർ"], 1],
+      ["കേരളത്തിലെ ആദ്യത്തെ റെയിൽവേ ലൈൻ 1861-ൽ ബന്ധിപ്പിച്ച സ്ഥലങ്ങൾ ഏവ?", ["കൊച്ചി – ഷൊർണ്ണൂർ", "ബേപ്പൂർ – തിരൂർ", "തിരുവനന്തപുരം – കൊല്ലം", "പാലക്കാട് – തൃശൂർ"], 1],
+      ["ദേശീയ ജലപാത 3 (NW-3) ബന്ധിപ്പിക്കുന്ന പ്രധാന സ്ഥലങ്ങൾ ഏവ?", ["തിരുവനന്തപുരം – കൊച്ചി", "കൊല്ലം – കോട്ടപ്പുറം", "ആലപ്പുഴ – കൊല്ലം", "പൊന്നാനി – ബേപ്പൂർ"], 1],
+      ["ഇന്ത്യയിലെ ആദ്യ പൊതു-സ്വകാര്യ പങ്കാളിത്ത (PPP) സമ്പൂർണ്ണ സൗരോർജ്ജ വിമാനത്താവളം ഏത്?", ["തിരുവനന്തപുരം", "കോഴിക്കോട്", "കൊച്ചി (CIAL)", "കണ്ണൂർ"], 2],
+      ["കേരളത്തിലെ ആദ്യ ഇക്കോടൂറിസം പദ്ധതി ആരംഭിച്ചത് എവിടെ?", ["ഗവി", "തെന്മല", "മൂന്നാർ", "ആറളം"], 1],
+      ["മറയൂർ (ഇടുക്കി) പ്രധാനമായും എന്തിനാണ് പ്രശസ്തമായത്?", ["കശുവണ്ടി", "ചന്ദനക്കാടുകൾ & ശർക്കര", "കണ്ടൽക്കാടുകൾ", "സിലിക്ക മണൽ"], 1],
+      ["കർണാടകയും തമിഴ്‌നാടുമായി അതിർത്തി പങ്കിടുന്ന കേരളത്തിലെ ഏക ജില്ല?", ["പാലക്കാട്", "ഇടുക്കി", "വയനാട്", "കാസർഗോഡ്"], 2],
+      ["വിഴിഞ്ഞം അന്താരാഷ്ട്ര തുറമുഖം ഏത് ജില്ലയിലാണ്?", ["കൊല്ലം", "എറണാകുളം", "തിരുവനന്തപുരം", "ആലപ്പുഴ"], 2]
+    ];
+
+    const qaList = [
+      ["കേരള സംസ്ഥാനം രൂപീകൃതമായ തീയതി?", "1956 നവംബർ 1"],
+      ["കേരളത്തിന്റെ ആകെ വിസ്തീർണ്ണം?", "38,863 ച.കി.മീ (ഇന്ത്യയുടെ 1.18%)"],
+      ["കേരളത്തിന്റെ തീരദേശ ദൈർഘ്യം?", "590 കി.മീ (9 ജില്ലകൾ)"],
+      ["കർണാടകയോടും തമിഴ്‌നാടിനോടും അതിർത്തി പങ്കിടുന്ന ഏക ജില്ല?", "വയനാട്"],
+      ["അന്യസംസ്ഥാന അതിർത്തി ഇല്ലാത്തതും വനമില്ലാത്തതുമായ ജില്ല?", "ആലപ്പുഴ (ഏറ്റവും ചെറിയ ജില്ല)"],
+      ["വിസ്തീർണ്ണത്തിൽ ഏറ്റവും വലിയ ജില്ല?", "പാലക്കാട് (4,480 ച.കി.മീ)"],
+      ["ജനസംഖ്യ കൂടിയ ജില്ലയും കുറഞ്ഞ ജില്ലയും?", "മലപ്പുറം (കൂടുതൽ) | വയനാട് (കുറവ്)"],
+      ["കേരളത്തിലെ ഏറ്റവും വലിയ ചുരം?", "പാലക്കാട് ചുരം"],
+      ["ദക്ഷിണേന്ത്യയിലെ ഏറ്റവും ഉയരം കൂടിയ കൊടുമുടി?", "ആനമുടി (2,695 മീ, ഇടുക്കി)"],
+      ["സമുദ്രനിരപ്പിന് താഴെ കൃഷി ചെയ്യുന്ന പ്രദേശം?", "കുട്ടനാട് (കേരളത്തിന്റെ നെല്ലറ)"],
+      ["കേരളത്തിലെ ആകെ നദികൾ?", "44 (41 പടിഞ്ഞാറോട്ട്, 3 കിഴക്കോട്ട്)"],
+      ["കിഴക്കോട്ടൊഴുകുന്ന 3 നദികൾ ഏവ?", "കബനി, ഭവാനി, പാമ്പാർ"],
+      ["കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി?", "പെരിയാർ (244 കി.മീ)"],
+      ["കേരളത്തിലെ രണ്ടാമത്തെ നീളം കൂടിയ നദി ('നിള')?", "ഭാരതപ്പുഴ (209 കി.മീ)"],
+      ["കേരളത്തിലെ ഏറ്റവും ചെറിയ നദി?", "മഞ്ചേശ്വരം പുഴ (16 കി.മീ, കാസർഗോഡ്)"],
+      ["ഏറ്റവും കൂടുതൽ നദികൾ ഒഴുകുന്ന ജില്ല?", "കാസർഗോഡ് (12 നദികൾ)"],
+      ["കേരളത്തിലെ ഏറ്റവും വലിയ കായൽ?", "വേമ്പനാട്ടുകായൽ (96.5 കി.മീ)"],
+      ["ഏറ്റവും വലിയ & ചെറിയ ശുദ്ധജല തടാകങ്ങൾ?", "ശാസ്താംകോട്ട (വലുത്) | പൂക്കോട് (ചെറുത്)"],
+      ["'കേരളത്തിന്റെ ചിറാപുഞ്ചി' എന്നറിയപ്പെടുന്ന സ്ഥലം?", "നേര്യമംഗലം (എറണാകുളം)"],
+      ["കേരളത്തിൽ ഏറ്റവും കുറവ് മഴ ലഭിക്കുന്ന പ്രദേശം?", "ചിന്നാർ / മറയൂർ (ഇടുക്കി)"],
+      ["കേരളത്തിൽ വനവിസ്തൃതി ഏറ്റവും കൂടുതൽ ഉള്ള ജില്ല?", "ഇടുക്കി (ശതമാനത്തിൽ: വയനാട്)"],
+      ["ഏറ്റവും കൂടുതൽ കണ്ടൽക്കാടുകൾ ഉള്ള ജില്ല?", "കണ്ണൂർ"],
+      ["കേരളത്തിലെ ആദ്യ ദേശീയോദ്യാനം?", "ഇരവികുളം (1978 — നീലഗിരി വരയാട്)"],
+      ["കേരളത്തിലെ ഏറ്റവും ചെറിയ ദേശീയോദ്യാനം?", "പാമ്പാടും ഷോല (ഇടുക്കി)"],
+      ["സിംഹവാലൻ കുരങ്ങുകൾക്ക് പ്രശസ്തമായ ദേശീയോദ്യാനം?", "സൈലന്റ് വാലി (പാലക്കാട്)"],
+      ["കേരളത്തിലെ 2 ടൈഗർ റിസർവുകൾ ഏവ?", "പെരിയാർ (തേക്കടി), പറമ്പിക്കുളം"],
+      ["കേരളത്തിലെ ആദ്യ പക്ഷിസങ്കേതം?", "തട്ടേക്കാട് (സലിം അലി, എറണാകുളം)"],
+      ["കേരളത്തിലെ ഏറ്റവും ചെറിയ പക്ഷിസങ്കേതം?", "മംഗളവനം (എറണാകുളം)"],
+      ["കേരളത്തിലെ മയിൽ സംരക്ഷണ കേന്ദ്രം?", "ചൂലന്നൂർ (പാലക്കാട്)"],
+      ["ഇന്ത്യയിലെ ആദ്യ ബയോസ്ഫിയർ റിസർവ്?", "നീലഗിരി (1986) | മറ്റൊന്ന്: അഗസ്ത്യമല"],
+      ["കേന്ദ്ര തോട്ടവിള ഗവേഷണ കേന്ദ്രം (CPCRI)?", "കാസർഗോഡ്"],
+      ["കേന്ദ്ര കിഴങ്ങുവർഗ്ഗ ഗവേഷണ കേന്ദ്രം (CTCRI)?", "ശ്രീകാര്യം, തിരുവനന്തപുരം"],
+      ["ഇന്ത്യൻ ഇൻസ്റ്റിറ്റ്യൂട്ട് ഓഫ് സ്‌പൈസസ് റിസർച്ച് (IISR)?", "കോഴിക്കോട്"],
+      ["റബ്ബർ റിസർച്ച് ഇൻസ്റ്റിറ്റ്യൂട്ട് (RRII) ആസ്ഥാനം?", "കോട്ടയം"],
+      ["കേരള കാർഷിക സർവ്വകലാശാല ആസ്ഥാനം?", "മണ്ണുത്തി / വെള്ളാനിക്കര, തൃശൂർ"],
+      ["കേരള വനഗവേഷണ കേന്ദ്രം (KFRI)?", "പീച്ചി, തൃശൂർ"],
+      ["കുരുമുളക് & ഏലം ഗവേഷണ കേന്ദ്രങ്ങൾ?", "പന്നിയൂർ (കുരുമുളക്) | പാമ്പാടുംപാറ (ഏലം)"],
+      ["കേരളത്തിൽ കരിമണൽ നിക്ഷേപത്തിന് പ്രശസ്തമായ സ്ഥലം?", "ചവറ (കൊല്ലം)"],
+      ["ഇന്ത്യയിലെ ആദ്യ IT പാർക്ക്?", "ടെക്നോപാർക്ക് (തിരുവനന്തപുരം, 1990)"],
+      ["FACT വളം നിർമ്മാണ ശാല സ്ഥിതി ചെയ്യുന്നത്?", "ഏലൂർ / ഉദ്യോഗമണ്ഡൽ (എറണാകുളം)"],
+      ["കേരളത്തിലെ ആദ്യ ജലവൈദ്യുത പദ്ധതി?", "പള്ളിവാസൽ (1940 — മുതിരപ്പുഴ)"],
+      ["കേരളത്തിലെ ഏറ്റവും വലിയ ജലവൈദ്യുത പദ്ധതി?", "ഇടുക്കി (മൂലമറ്റം ഭൂഗർഭ നിലയം, 780 MW)"],
+      ["കേരളത്തിലെ രണ്ടാമത്തെ വലിയ ജലവൈദ്യുത പദ്ധതി?", "ശബരിഗിരി (പമ്പ)"],
+      ["കേരളത്തിലെ ആദ്യ കാറ്റാടി വൈദ്യുത നിലയം?", "കഞ്ചിക്കോട് (പാലക്കാട്)"],
+      ["കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ ദേശീയപാത?", "NH 66 (പഴയ NH 17 & NH 47)"],
+      ["കേരളത്തിലെ ഏറ്റവും ചെറിയ ദേശീയപാത?", "NH 966B (വെല്ലിംഗ്ടൺ ഐലൻഡ്)"],
+      ["കേരളത്തിലൂടെ കടന്നുപോകുന്ന ദേശീയ ജലപാത?", "NW-3 (കൊല്ലം – കോട്ടപ്പുറം)"],
+      ["കേരളത്തിലെ ആദ്യ റെയിൽവേ ലൈൻ?", "1861 മാർച്ച് 12 (ബേപ്പൂർ – തിരൂർ)"],
+      ["കേരളത്തിലെ അന്താരാഷ്ട്ര വിമാനത്താവളങ്ങൾ എത്ര?", "4 (തിരുവനന്തപുരം, കൊച്ചി, കോഴിക്കോട്, കണ്ണൂർ)"],
+      ["ഇന്ത്യയിലെ ആദ്യ വാട്ടർ മെട്രോ ആരംഭിച്ച നഗരം?", "കൊച്ചി (2023)"]
+    ];
+
+    const state = { answers: {}, hideAns: false };
+    const mcqContainer = document.getElementById("mcqContainer");
+    const qaContainer = document.getElementById("qaContainer");
+    const scorePill = document.getElementById("scorePill");
+    const toggleAnsBtn = document.getElementById("toggleAnsBtn");
+
+    function renderMCQs() {
+      let correct = 0, attempted = 0;
+      mcqs.forEach((m, i) => {
+        if (state.answers[i] !== undefined) {
+          attempted++;
+          if (state.answers[i] === m[2]) correct++;
+        }
+      });
+      scorePill.textContent = `Score: ${correct} / ${attempted} (Total 25)`;
+
+      mcqContainer.innerHTML = mcqs.map(([q, opts, ans], i) => {
+        const chosen = state.answers[i];
+        const answered = chosen !== undefined;
+        return `
+          <div class="q-card">
+            <div class="q-title">${i + 1}. ${q}</div>
+            <div class="opts">
+              ${opts.map((o, idx) => {
+                let cls = "opt";
+                if (answered) {
+                  if (idx === ans) cls += " correct";
+                  else if (idx === chosen) cls += " wrong";
+                }
+                return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="pick(${i}, ${idx})">${String.fromCharCode(65 + idx)}) ${o}</button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderQA() {
+      qaContainer.innerHTML = qaList.map(([q, a], idx) => `
+        <div class="qa-row">
+          <div><strong>${idx + 1}. ${q}</strong></div>
+          <div>→ <span class="ans-pill" onclick="this.classList.toggle('shown')">${a}</span></div>
+        </div>
+      `).join("");
+    }
+
+    window.pick = function(i, idx) { state.answers[i] = idx; renderMCQs(); };
+    window.resetQuiz = function() { state.answers = {}; renderMCQs(); };
+    window.toggleHideAnswers = function() {
+      state.hideAns = !state.hideAns;
+      document.body.classList.toggle("hide-ans", state.hideAns);
+      toggleAnsBtn.textContent = state.hideAns ? "🙈 Hide Q&A Answers: ON" : "🙈 Hide Q&A Answers: OFF";
+      if (!state.hideAns) document.querySelectorAll(".ans-pill.shown").forEach(e => e.classList.remove("shown"));
+    };
+    window.downloadSelf = function() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Kerala_Geography_PSC_MCQs_and_QA.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    };
+
+    renderMCQs();
+    renderQA();
+  </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ഇന്ത്യൻ സാമ്പത്തിക ശാസ്ത്രം — PSC 10th Prelims Q&amp;As &amp; 25 MCQs</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Nirmala UI", "Noto Sans Malayalam", "Kartika", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .header {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid #b45309;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 4px 0; font-size: 19px; color: #92400e; }
+    .header p { margin: 0; font-size: 12.5px; color: #475569; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #b45309; border-color: #b45309; color: #ffffff; }
+    .score-pill {
+      margin-left: auto;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section-title { font-size: 16px; font-weight: 700; color: #92400e; margin: 18px 0 10px 0; }
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .q-title { font-weight: 700; margin-bottom: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .opt {
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .qa-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .qa-row { padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .qa-row:last-child { border-bottom: none; }
+    .ans-pill {
+      display: inline-block;
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hide-ans .ans-pill:not(.shown) { color: transparent; background: #cbd5e1; user-select: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .hide-ans .ans-pill:not(.shown) { color: #0f172a; background: #fef08a; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>💰 ഇന്ത്യൻ സാമ്പത്തിക ശാസ്ത്രം — 25 LDC MCQs &amp; 50 10th Prelims Q&amp;As</h1>
+      <p>ഇന്ററാക്ടീവ് പ്രാക്ടീസ് ക്വിസ് + ആവർത്തിച്ച വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</p>
+      <div class="controls no-print">
+        <button class="btn" onclick="resetQuiz()">🔄 Reset MCQs</button>
+        <button class="btn" id="toggleAnsBtn" onclick="toggleHideAnswers()">🙈 Hide Q&amp;A Answers: OFF</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Save as PDF</button>
+        <button class="btn" onclick="downloadSelf()">⬇️ Download HTML</button>
+        <span class="score-pill" id="scorePill">Score: 0 / 0</span>
+      </div>
+    </header>
+
+    <div class="section-title">ഭാഗം A: 25 Practice MCQs (Kerala PSC LDC)</div>
+    <div id="mcqContainer"></div>
+
+    <div class="section-title">ഭാഗം B: 50 ആവർത്തിച്ച 10th Prelims വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</div>
+    <div class="qa-box" id="qaContainer"></div>
+  </div>
+
+  <script>
+    const mcqs = [
+      ["ഇന്ത്യയുടെ ദേശീയ വരുമാനത്തിലേക്ക് ഏറ്റവും കൂടുതൽ സംഭാവന നൽകുന്ന മേഖല ഏത്?", ["പ്രാഥമിക മേഖല", "ദ്വിതീയ മേഖല", "തൃതീയ മേഖല", "ഖനന മേഖല"], 2],
+      ["'Poverty and Un-British Rule in India' എന്ന കൃതി രചിച്ചത് ആര്?", ["ആർ.സി. ദത്ത്", "ദാദാഭായ് നവറോജി", "എം. വിശ്വേശ്വരയ്യ", "വി.കെ.ആർ.വി. റാവു"], 1],
+      ["1934-ൽ 'Planned Economy for India' എന്ന കൃതിയിലൂടെ ഇന്ത്യൻ ആസൂത്രണത്തിന് തുടക്കമിട്ടത് ആര്?", ["ജവഹർലാൽ നെഹ്‌റു", "സുഭാഷ് ചന്ദ്രബോസ്", "എം. വിശ്വേശ്വരയ്യ", "എം.എൻ. റോയ്"], 2],
+      ["പഞ്ചവത്സര പദ്ധതികൾക്ക് അന്തിമ അംഗീകാരം നൽകിയിരുന്ന സ്ഥാപനം ഏതായിരുന്നു?", ["ധനകാര്യ കമ്മീഷൻ", "ദേശീയ വികസന സമിതി (NDC)", "റിസർവ് ബാങ്ക്", "ലോക്‌സഭ"], 1],
+      ["രണ്ടാം പഞ്ചവത്സര പദ്ധതി (1956–61) ഏത് സാമ്പത്തിക ശാസ്ത്രജ്ഞന്റെ മാതൃകയെ അടിസ്ഥാനമാക്കിയായിരുന്നു?", ["ഹാരോഡ്–ഡോമർ", "പി.സി. മഹലനോബിസ്", "ഡി.ആർ. ഗാഡ്ഗിൽ", "ഡി.പി. ധർ"], 1],
+      ["'ഗരീബി ഹഠാവോ' എന്ന മുദ്രാവാക്യവുമായി ബന്ധപ്പെട്ട പഞ്ചവത്സര പദ്ധതി ഏത്?", ["മൂന്നാം പദ്ധതി", "നാലാം പദ്ധതി", "അഞ്ചാം പദ്ധതി", "ആറാം പദ്ധതി"], 2],
+      ["ഇന്ത്യയിൽ 'പദ്ധതി അവധി' (Plan Holiday) ആയി അറിയപ്പെടുന്ന കാലയളവ് ഏത്?", ["1966–1969", "1978–1980", "1990–1992", "1956–1961"], 0],
+      ["നീതി ആയോഗിന്റെ പൂർണ്ണരൂപത്തിൽ 'NITI' എന്നത് എന്താണ്?", ["National Institute for Technical India", "National Institution for Transforming India", "New India Trade Initiative", "National Industrial Transformation Institute"], 1],
+      ["നീതി ആയോഗിന്റെ ആദ്യ വൈസ് ചെയർമാൻ ആരായിരുന്നു?", ["രാജീവ് കുമാർ", "അമിതാഭ് കാന്ത്", "അരവിന്ദ് പനഗരിയ", "സിന്ധുശ്രീ ഖുള്ളർ"], 2],
+      ["1991-ലെ നവസാമ്പത്തിക നയം അവതരിപ്പിച്ചപ്പോൾ ഇന്ത്യയുടെ ധനകാര്യ മന്ത്രി ആരായിരുന്നു?", ["പി. ചിദംബരം", "യശ്വന്ത് സിൻഹ", "ഡോ. മൻമോഹൻ സിംഗ്", "പ്രണബ് മുഖർജി"], 2],
+      ["റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യ രൂപീകരിക്കാൻ ശുപാർശ ചെയ്ത കമ്മീഷൻ ഏത്?", ["ശിവരാമൻ കമ്മീഷൻ", "ഹിൽട്ടൺ യംഗ് കമ്മീഷൻ", "നരസിംഹം കമ്മിറ്റി", "സർക്കാരിയ കമ്മീഷൻ"], 1],
+      ["റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യയുടെ ആദ്യ ഇന്ത്യൻ ഗവർണർ ആരായിരുന്നു?", ["ഓസ്‌ബോൺ സ്മിത്ത്", "ജെയിംസ് ടെയ്‌ലർ", "സി.ഡി. ദേശ്മുഖ്", "ബെനഗൽ രാമറാവു"], 2],
+      ["1969 ജൂലൈ 19-ന് എത്ര വാണിജ്യ ബാങ്കുകളെയാണ് ദേശസാത്കരിച്ചത്?", ["6", "10", "14", "20"], 2],
+      ["നബാർഡ് (NABARD) സ്ഥാപിതമായ വർഷം ഏത്?", ["1969", "1980", "1982", "1990"], 2],
+      ["ചെറുകിട വ്യവസായ വികസന ബാങ്കായ SIDBI-യുടെ ആസ്ഥാനം എവിടെയാണ്?", ["മുംബൈ", "ഡൽഹി", "കൊൽക്കത്ത", "ലഖ്നൗ"], 3],
+      ["ഇന്ത്യയിൽ ഓഹരി വിപണിയെ നിയന്ത്രിക്കുന്ന സ്ഥാപനം ഏത്?", ["RBI", "SEBI", "IRDAI", "NABARD"], 1],
+      ["ചരക്കു സേവന നികുതി (GST) നടപ്പിലാക്കിയത് ഏത് ഭരണഘടനാ ഭേദഗതിയിലൂടെയാണ്?", ["100-ാം ഭേദഗതി", "101-ാം ഭേദഗതി", "102-ാം ഭേദഗതി", "103-ാം ഭേദഗതി"], 1],
+      ["താഴെ പറയുന്നവയിൽ ഖാരിഫ് വിളയ്ക്ക് ഉദാഹരണം ഏത്?", ["ഗോതമ്പ്", "ബാർലി", "കടുക്", "നെല്ല്"], 3],
+      ["'സുവർണ്ണ നാര്' (Golden Fibre) എന്നറിയപ്പെടുന്ന വിള ഏത്?", ["പരുത്തി", "ചണം", "പുകയില", "കരിമ്പ്"], 1],
+      ["ഇന്ത്യയിൽ ഏറ്റവും കൂടുതൽ തേയില ഉൽപ്പാദിപ്പിക്കുന്ന സംസ്ഥാനം ഏത്?", ["കേരളം", "കർണാടക", "അസം", "തമിഴ്‌നാട്"], 2],
+      ["തമിഴ്‌നാട്ടിലെ നെയ്‌വേലി ഏത് ഇനം കൽക്കരിയുടെ ഖനനത്തിന് പ്രശസ്തമാണ്?", ["ആന്ത്രസൈറ്റ്", "ബിറ്റുമിനസ്", "ലിഗ്നൈറ്റ്", "പീറ്റ്"], 2],
+      ["'ഇന്ത്യയുടെ റൂർ' (Ruhr of India) എന്നറിയപ്പെടുന്ന ധാതുസമ്പന്നമായ മേഖല ഏത്?", ["ഡെക്കാൻ പീഠഭൂമി", "മാൾവാ പീഠഭൂമി", "ഛോട്ടാനാഗ്പൂർ പീഠഭൂമി", "മേഘാലയ പീഠഭൂമി"], 2],
+      ["ഇന്ത്യയിലെ ഹരിത വിപ്ലവത്തിന് തുടക്കം കുറിച്ചപ്പോൾ പ്രധാനമായും ഏത് വിളയിലാണ് വൻ വർദ്ധനവ് ഉണ്ടായത്?", ["നെല്ല്", "ഗോതമ്പ്", "പരുത്തി", "കരിമ്പ്"], 1],
+      ["ഇന്ത്യൻ ഹരിത വിപ്ലവത്തിന്റെ പിതാവ് എന്നറിയപ്പെടുന്നത് ആര്?", ["നോർമൻ ബോർലോഗ്", "വർഗീസ് കുര്യൻ", "എം.എസ്. സ്വാമിനാഥൻ", "ഹീരാലാൽ ചൗധരി"], 2],
+      ["മഞ്ഞ വിപ്ലവം (Yellow Revolution) ഏത് മേഖലയുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു?", ["പാൽ", "മത്സ്യം", "എണ്ണക്കുരുക്കൾ", "മുട്ട"], 2]
+    ];
+
+    const qaList = [
+      ["ഇന്ത്യ സ്വീകരിച്ചിരിക്കുന്ന സമ്പദ്‌വ്യവസ്ഥ ഏത്?", "മിശ്ര സമ്പദ്‌വ്യവസ്ഥ (Mixed Economy)"],
+      ["ഇന്ത്യയുടെ GDP-യിലേക്ക് ഏറ്റവും കൂടുതൽ സംഭാവന നൽകുന്ന മേഖല?", "തൃതീയ മേഖല (സേവന മേഖല)"],
+      ["ഇന്ത്യയിൽ ഏറ്റവും കൂടുതൽ ആളുകൾ തൊഴിലെടുക്കുന്ന മേഖല?", "പ്രാഥമിക മേഖല (കാർഷിക മേഖല)"],
+      ["ഇന്ത്യയിൽ ആദ്യമായി ദേശീയ വരുമാനം കണക്കാക്കിയത് ആര്?", "ദാദാഭായ് നവറോജി (1867–68)"],
+      ["ആദ്യമായി ശാസ്ത്രീയമായി ദേശീയ വരുമാനം കണക്കാക്കിയത് ആര്?", "ഡോ. വി.കെ.ആർ.വി. റാവു (1931–32)"],
+      ["ചോർച്ചാ സിദ്ധാന്തം (Drain Theory) അവതരിപ്പിച്ചത് ആര്?", "ദാദാഭായ് നവറോജി"],
+      ["ഇന്ത്യയിൽ ഔദ്യോഗികമായി ദേശീയ വരുമാനം കണക്കാക്കുന്ന സ്ഥാപനം?", "NSO (മുൻപ് CSO)"],
+      ["ഇന്ത്യൻ ആസൂത്രണത്തിന്റെ പിതാവ് ആര്?", "എം. വിശ്വേശ്വരയ്യ (1934)"],
+      ["പ്ലാനിംഗ് കമ്മീഷൻ രൂപീകൃതമായ തീയതി?", "1950 മാർച്ച് 15"],
+      ["പ്ലാനിംഗ് കമ്മീഷന്റെ ആദ്യ അധ്യക്ഷനും ഉപാധ്യക്ഷനും?", "ജവഹർലാൽ നെഹ്‌റു | ഗുൽസാരിലാൽ നന്ദ"],
+      ["ദേശീയ വികസന സമിതി (NDC) രൂപീകൃതമായത് എന്ന്?", "1952 ഓഗസ്റ്റ് 6"],
+      ["ഒന്നാം പഞ്ചവത്സര പദ്ധതിയുടെ മാതൃകയും ലക്ഷ്യവും?", "ഹാരോഡ്–ഡോമർ മാതൃക / കൃഷി"],
+      ["രണ്ടാം പഞ്ചവത്സര പദ്ധതിയുടെ മാതൃകയും ലക്ഷ്യവും?", "പി.സി. മഹലനോബിസ് മാതൃക / വൻകിട വ്യവസായം"],
+      ["ഇന്ത്യയിൽ 'പദ്ധതി അവധി' (Plan Holiday) കാലയളവ്?", "1966 – 1969"],
+      ["'ഗരീബി ഹഠാവോ' ഏത് പദ്ധതിയുടെ മുദ്രാവാക്യമായിരുന്നു?", "അഞ്ചാം പഞ്ചവത്സര പദ്ധതി (1974–78)"],
+      ["ആവർത്തന പദ്ധതി (Rolling Plan) കാലയളവ്?", "1978 – 1980"],
+      ["ഇന്ത്യയിലെ അവസാനത്തെ പഞ്ചവത്സര പദ്ധതി?", "12-ാം പഞ്ചവത്സര പദ്ധതി (2012–2017)"],
+      ["നീതി ആയോഗ് (NITI Aayog) നിലവിൽ വന്ന തീയതി?", "2015 ജനുവരി 1"],
+      ["നീതി ആയോഗിന്റെ അധ്യക്ഷൻ ആരാണ്?", "ഇന്ത്യൻ പ്രധാനമന്ത്രി"],
+      ["നീതി ആയോഗിന്റെ ആദ്യ വൈസ് ചെയർമാനും CEO-യും?", "അരവിന്ദ് പനഗരിയ | സിന്ധുശ്രീ ഖുള്ളർ"],
+      ["നവസാമ്പത്തിക പരിഷ്കാരങ്ങൾ (LPG) നടപ്പിലാക്കിയ വർഷം?", "1991 ജൂലൈ 24"],
+      ["ഇന്ത്യൻ സാമ്പത്തിക പരിഷ്കാരങ്ങളുടെ പിതാവ്?", "ഡോ. മൻമോഹൻ സിംഗ്"],
+      ["LPG എന്നാൽ എന്ത്?", "Liberalisation, Privatisation, Globalisation"],
+      ["റിസർവ് ബാങ്ക് ഓഫ് ഇന്ത്യ (RBI) സ്ഥാപിതമായ തീയതി?", "1935 ഏപ്രിൽ 1 (ഹിൽട്ടൺ യംഗ് കമ്മീഷൻ)"],
+      ["RBI ദേശസാത്കരിക്കപ്പെട്ട വർഷം?", "1949 ജനുവരി 1 (ആസ്ഥാനം: മുംബൈ)"],
+      ["RBI-യുടെ ആദ്യ ഗവർണറും ആദ്യ ഇന്ത്യൻ ഗവർണറും?", "ഓസ്‌ബോൺ സ്മിത്ത് | സി.ഡി. ദേശ്മുഖ്"],
+      ["ഒരു രൂപ നോട്ട് പുറത്തിറക്കുന്നത് ആര്?", "കേന്ദ്ര ധനകാര്യ മന്ത്രാലയം"],
+      ["ഇംപീരിയൽ ബാങ്കിനെ SBI ആക്കിയത് എന്ന്?", "1955 ജൂലൈ 1"],
+      ["14 പ്രമുഖ വാണിജ്യ ബാങ്കുകൾ ദേശസാത്കരിച്ച തീയതി?", "1969 ജൂലൈ 19"],
+      ["നബാർഡ് (NABARD) സ്ഥാപിതമായ തീയതിയും കമ്മിറ്റിയും?", "1982 ജൂലൈ 12 (ബി. ശിവരാമൻ കമ്മിറ്റി)"],
+      ["SIDBI-യുടെ ആസ്ഥാനം എവിടെ?", "ലഖ്നൗ (1990)"],
+      ["ഓഹരി വിപണിയെ നിയന്ത്രിക്കുന്ന സ്ഥാപനം?", "SEBI (ആസ്ഥാനം: മുംബൈ)"],
+      ["GST നിലവിൽ വന്ന തീയതിയും ഭേദഗതിയും?", "2017 ജൂലൈ 1 (101-ാം ഭേദഗതി)"],
+      ["മൺസൂൺ കാലത്ത് കൃഷി ചെയ്യുന്ന വിളകൾ?", "ഖാരിഫ് വിളകൾ (നെല്ല്, പരുത്തി, ചണം)"],
+      ["ശൈത്യകാലത്ത് കൃഷി ചെയ്യുന്ന വിളകൾ?", "റാബി വിളകൾ (ഗോതമ്പ്, ബാർലി, കടുക്)"],
+      ["കൂടുതൽ നെല്ലും ചണവും ഉൽപ്പാദിപ്പിക്കുന്ന സംസ്ഥാനം?", "പശ്ചിമ ബംഗാൾ"],
+      ["കൂടുതൽ ഗോതമ്പും കരിമ്പും ഉൽപ്പാദിപ്പിക്കുന്ന സംസ്ഥാനം?", "ഉത്തർപ്രദേശ്"],
+      ["മിനിമം താങ്ങുവില (MSP) ശുപാർശ ചെയ്യുന്നത് ആര്?", "CACP"],
+      ["ഇന്ത്യയിലെ ഏറ്റവും സമ്പന്നമായ ധാതു മേഖല?", "ഛോട്ടാനാഗ്പൂർ പീഠഭൂമി ('ഇന്ത്യയുടെ റൂർ')"],
+      ["വലിയ കൽക്കരി ഖനിയും പഴക്കമുള്ള ഖനിയും?", "ഝാരിയ (വലുത്) | റാണിഗഞ്ച് (പഴക്കമുള്ളത്)"],
+      ["രാജസ്ഥാനിലെ ഖേത്രി ഏത് ധാതുവിന് പ്രശസ്തമാണ്?", "ചെമ്പ് (Copper)"],
+      ["പന്നയും കോലാറും എന്തിന് പ്രശസ്തമാണ്?", "പന്ന: വജ്രം | കോലാർ: സ്വർണ്ണം"],
+      ["ജാദുഗുഡയും കേരള കരിമണലും ഏത് ധാതുക്കൾക്ക് പ്രശസ്തമാണ്?", "യുറേനിയം (ജാദുഗുഡ) | തോറിയം (കേരളം)"],
+      ["ഇന്ത്യയിലെ ആദ്യ എണ്ണക്കിണർ?", "ദിഗ്‌ബോയ് (അസം, 1889)"],
+      ["ഇന്ത്യയിൽ ഹരിത വിപ്ലവം ആരംഭിച്ച വർഷം?", "1966–67"],
+      ["ലോക & ഇന്ത്യൻ ഹരിത വിപ്ലവ പിതാക്കന്മാർ?", "നോർമൻ ബോർലോഗ് | ഡോ. എം.എസ്. സ്വാമിനാഥൻ"],
+      ["'ഹരിത വിപ്ലവം' എന്ന പദം ആദ്യമായി ഉപയോഗിച്ചത്?", "വില്യം ഗൗഡ്"],
+      ["ഹരിത വിപ്ലവം ഏറ്റവും കൂടുതൽ വിജയിച്ച വിള?", "ഗോതമ്പ്"],
+      ["ധവള വിപ്ലവത്തിന്റെ (Operation Flood) പിതാവ്?", "ഡോ. വർഗീസ് കുര്യൻ"],
+      ["നിത്യഹരിത വിപ്ലവം അവതരിപ്പിച്ചത് ആര്?", "ഡോ. എം.എസ്. സ്വാമിനാഥൻ"]
+    ];
+
+    const state = { answers: {}, hideAns: false };
+    const mcqContainer = document.getElementById("mcqContainer");
+    const qaContainer = document.getElementById("qaContainer");
+    const scorePill = document.getElementById("scorePill");
+    const toggleAnsBtn = document.getElementById("toggleAnsBtn");
+
+    function renderMCQs() {
+      let correct = 0, attempted = 0;
+      mcqs.forEach((m, i) => {
+        if (state.answers[i] !== undefined) {
+          attempted++;
+          if (state.answers[i] === m[2]) correct++;
+        }
+      });
+      scorePill.textContent = `Score: ${correct} / ${attempted} (Total 25)`;
+
+      mcqContainer.innerHTML = mcqs.map(([q, opts, ans], i) => {
+        const chosen = state.answers[i];
+        const answered = chosen !== undefined;
+        return `
+          <div class="q-card">
+            <div class="q-title">${i + 1}. ${q}</div>
+            <div class="opts">
+              ${opts.map((o, idx) => {
+                let cls = "opt";
+                if (answered) {
+                  if (idx === ans) cls += " correct";
+                  else if (idx === chosen) cls += " wrong";
+                }
+                return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="pick(${i}, ${idx})">${String.fromCharCode(65 + idx)}) ${o}</button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderQA() {
+      qaContainer.innerHTML = qaList.map(([q, a], idx) => `
+        <div class="qa-row">
+          <div><strong>${idx + 1}. ${q}</strong></div>
+          <div>→ <span class="ans-pill" onclick="this.classList.toggle('shown')">${a}</span></div>
+        </div>
+      `).join("");
+    }
+
+    window.pick = function(i, idx) { state.answers[i] = idx; renderMCQs(); };
+    window.resetQuiz = function() { state.answers = {}; renderMCQs(); };
+    window.toggleHideAnswers = function() {
+      state.hideAns = !state.hideAns;
+      document.body.classList.toggle("hide-ans", state.hideAns);
+      toggleAnsBtn.textContent = state.hideAns ? "🙈 Hide Q&A Answers: ON" : "🙈 Hide Q&A Answers: OFF";
+      if (!state.hideAns) document.querySelectorAll(".ans-pill.shown").forEach(e => e.classList.remove("shown"));
+    };
+    window.downloadSelf = function() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Indian_Economy_PSC_MCQs_and_QA.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    };
+
+    renderMCQs();
+    renderQA();
+  </script>
+</body>
+</html>

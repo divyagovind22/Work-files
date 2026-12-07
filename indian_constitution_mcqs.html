@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ഇന്ത്യൻ ഭരണഘടന — PSC 10th Prelims Q&amp;As &amp; 25 MCQs</title>
+  <style>
+    @page { size: A4; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: "Nirmala UI", "Noto Sans Malayalam", "Kartika", system-ui, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    .header {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 6px solid #6d28d9;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 4px 0; font-size: 19px; color: #4c1d95; }
+    .header p { margin: 0; font-size: 12.5px; color: #475569; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+    .btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #6d28d9; border-color: #6d28d9; color: #ffffff; }
+    .score-pill {
+      margin-left: auto;
+      background: #ede9fe;
+      color: #4c1d95;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section-title { font-size: 16px; font-weight: 700; color: #4c1d95; margin: 18px 0 10px 0; }
+    .q-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .q-title { font-weight: 700; margin-bottom: 8px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+    .opt {
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .qa-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .qa-row { padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .qa-row:last-child { border-bottom: none; }
+    .ans-pill {
+      display: inline-block;
+      background: #fef08a;
+      color: #0f172a;
+      padding: 0 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hide-ans .ans-pill:not(.shown) { color: transparent; background: #cbd5e1; user-select: none; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; padding: 0; }
+      .hide-ans .ans-pill:not(.shown) { color: #0f172a; background: #fef08a; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>⚖️ ഇന്ത്യൻ ഭരണഘടന — 25 LDC MCQs &amp; 50 10th Prelims Q&amp;As</h1>
+      <p>ഇന്ററാക്ടീവ് പ്രാക്ടീസ് ക്വിസ് + ആവർത്തിച്ച വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</p>
+      <div class="controls no-print">
+        <button class="btn" onclick="resetQuiz()">🔄 Reset MCQs</button>
+        <button class="btn" id="toggleAnsBtn" onclick="toggleHideAnswers()">🙈 Hide Q&amp;A Answers: OFF</button>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Save as PDF</button>
+        <button class="btn" onclick="downloadSelf()">⬇️ Download HTML</button>
+        <span class="score-pill" id="scorePill">Score: 0 / 0</span>
+      </div>
+    </header>
+
+    <div class="section-title">ഭാഗം A: 25 Practice MCQs (Kerala PSC LDC)</div>
+    <div id="mcqContainer"></div>
+
+    <div class="section-title">ഭാഗം B: 50 ആവർത്തിച്ച 10th Prelims വൺ-ലൈനർ ചോദ്യോത്തരങ്ങൾ</div>
+    <div class="qa-box" id="qaContainer"></div>
+  </div>
+
+  <script>
+    const mcqs = [
+      ["ഭരണഘടനാ നിർമ്മാണ സമിതിയുടെ ആദ്യ സമ്മേളനത്തിൽ (1946 ഡിസംബർ 9) താൽക്കാലിക അധ്യക്ഷനായത് ആര്?", ["ഡോ. രാജേന്ദ്ര പ്രസാദ്", "ഡോ. സച്ചിദാനന്ദ സിൻഹ", "ബി.എൻ. റാവു", "ജവഹർലാൽ നെഹ്‌റു"], 1],
+      ["ഇന്ത്യൻ ഭരണഘടന നിലവിൽ വന്ന തീയതി ഏത്?", ["1947 ഓഗസ്റ്റ് 15", "1949 നവംബർ 26", "1950 ജനുവരി 26", "1950 ജനുവരി 24"], 2],
+      ["42-ാം ഭരണഘടനാ ഭേദഗതിയിലൂടെ (1976) ആമുഖത്തിൽ കൂട്ടിച്ചേർക്കാത്ത വാക്ക് ഏത്?", ["സോഷ്യലിസ്റ്റ്", "മതേതരം", "ജനാധിപത്യം", "അഖണ്ഡത"], 2],
+      ["'ഭരണഘടനയുടെ തിരിച്ചറിയൽ കാർഡ്' എന്ന് ആമുഖത്തെ വിശേഷിപ്പിച്ചത് ആര്?", ["ഡോ. ബി.ആർ. അംബേദ്കർ", "എൻ.എ. പാൽക്കിവാല", "കെ.എം. മുൻഷി", "സർദാർ പട്ടേൽ"], 1],
+      ["ഇന്ത്യൻ ഭരണഘടനയിലെ ഏകപൗരത്വം എന്ന ആശയം കടമെടുത്ത രാജ്യം ഏത്?", ["അമേരിക്ക", "ബ്രിട്ടൻ", "കാനഡ", "അയർലൻഡ്"], 1],
+      ["അയിത്ത നിർമ്മാർജ്ജനവുമായി ബന്ധപ്പെട്ട മൗലികാവകാശ അനുച്ഛേദം ഏത്?", ["അനുച്ഛേദം 14", "അനുച്ഛേദം 16", "അനുച്ഛേദം 17", "അനുച്ഛേദം 18"], 2],
+      ["നിയമവിരുദ്ധമായി തടങ്കലിൽ വയ്ക്കപ്പെട്ട വ്യക്തിയെ കോടതിക്ക് മുന്നിൽ ഹാജരാക്കാൻ പുറപ്പെടുവിക്കുന്ന റിട്ട്?", ["മാൻഡമസ്", "ഹേബിയസ് കോർപ്പസ്", "ക്വോ വാറന്റോ", "പ്രൊഹിബിഷൻ"], 1],
+      ["സ്വത്തവകാശത്തെ മൗലികാവകാശത്തിൽ നിന്ന് നീക്കം ചെയ്ത ഭരണഘടനാ ഭേദഗതി ഏത്?", ["42-ാം ഭേദഗതി", "44-ാം ഭേദഗതി", "52-ാം ഭേദഗതി", "86-ാം ഭേദഗതി"], 1],
+      ["നിർദ്ദേശക തത്വങ്ങൾ (DPSP) ഇന്ത്യൻ ഭരണഘടനയുടെ ഏത് ഭാഗത്താണ് ഉൾപ്പെടുത്തിയിരിക്കുന്നത്?", ["ഭാഗം II", "ഭാഗം III", "ഭാഗം IV", "ഭാഗം IVA"], 2],
+      ["ഏകീകൃത സിവിൽ കോഡിനെക്കുറിച്ച് (Uniform Civil Code) പ്രതിപാദിക്കുന്ന അനുച്ഛേദം ഏത്?", ["അനുച്ഛേദം 40", "അനുച്ഛേദം 44", "അനുച്ഛേദം 48", "അനുച്ഛേദം 50"], 1],
+      ["മൗലിക കടമകൾ ഉൾപ്പെടുത്താൻ ശുപാർശ ചെയ്ത കമ്മിറ്റി ഏത്?", ["സർക്കാരിയ കമ്മിറ്റി", "സ്വരൺ സിംഗ് കമ്മിറ്റി", "വർമ്മ കമ്മിറ്റി", "രാജ്മന്നാർ കമ്മിറ്റി"], 1],
+      ["86-ാം ഭരണഘടനാ ഭേദഗതി (2002) പ്രകാരം കൂട്ടിച്ചേർത്ത 11-ാമത്തെ മൗലിക കടമ ഏത് അനുച്ഛേദത്തിലാണ്?", ["Art 51A(a)", "Art 51A(g)", "Art 51A(j)", "Art 51A(k)"], 3],
+      ["രാജ്യസഭയിൽ കേരളത്തിൽ നിന്നുള്ള അംഗങ്ങളുടെ എണ്ണം എത്ര?", ["9", "14", "20", "29"], 0],
+      ["രാഷ്ട്രപതിക്ക് ഓർഡിനൻസ് പുറപ്പെടുവിക്കാൻ അധികാരം നൽകുന്ന അനുച്ഛേദം ഏത്?", ["അനുച്ഛേദം 61", "അനുച്ഛേദം 72", "അനുച്ഛേദം 123", "അനുച്ഛേദം 143"], 2],
+      ["കൂറുമാറ്റ നിരോധന നിയമം (10-ാം പട്ടിക) ഉൾപ്പെടുത്തിയ ഭരണഘടനാ ഭേദഗതി ഏത്?", ["44-ാം ഭേദഗതി", "52-ാം ഭേദഗതി", "61-ാം ഭേദഗതി", "73-ാം ഭേദഗതി"], 1],
+      ["കേന്ദ്ര–സംസ്ഥാന മന്ത്രിസഭയിലെ അംഗസംഖ്യ സഭയുടെ 15%-ൽ കൂടരുതെന്ന് വ്യവസ്ഥ ചെയ്ത ഭേദഗതി?", ["86-ാം ഭേദഗതി", "91-ാം ഭേദഗതി", "74-ാം ഭേദഗതി", "101-ാം ഭേദഗതി"], 1],
+      ["1959 ഒക്ടോബർ 2-ന് ഇന്ത്യയിൽ ആദ്യമായി പഞ്ചായത്തീരാജ് നടപ്പാക്കിയ രാജസ്ഥാനിലെ ജില്ല ഏത്?", ["ജയ്പൂർ", "അജ്മീർ", "നാഗൗർ", "ഉദയ്പൂർ"], 2],
+      ["73-ാം ഭരണഘടനാ ഭേദഗതിയിലൂടെ കൂട്ടിച്ചേർത്ത 11-ാം പട്ടികയിൽ എത്ര വിഷയങ്ങളാണുള്ളത്?", ["18", "22", "29", "52"], 2],
+      ["പഞ്ചായത്തീരാജ് തിരഞ്ഞെടുപ്പിൽ മത്സരിക്കാനുള്ള കുറഞ്ഞ പ്രായപരിധി എത്ര?", ["18 വയസ്സ്", "21 വയസ്സ്", "25 വയസ്സ്", "30 വയസ്സ്"], 1],
+      ["ഇന്ത്യയിലെ ആദ്യ മുഖ്യ തിരഞ്ഞെടുപ്പ് കമ്മീഷണർ ആരായിരുന്നു?", ["ടി.എൻ. ശേഷൻ", "സുകുമാർ സെൻ", "കെ.വി.കെ. സുന്ദരം", "ആർ.കെ. ത്രിവേദി"], 1],
+      ["കേന്ദ്രവും സംസ്ഥാനങ്ങളും തമ്മിലുള്ള നികുതി വിഭജനത്തിന് ശുപാർശ ചെയ്യുന്ന ധനകാര്യ കമ്മീഷന്റെ അനുച്ഛേദം?", ["അനുച്ഛേദം 148", "അനുച്ഛേദം 280", "അനുച്ഛേദം 315", "അനുച്ഛേദം 324"], 1],
+      ["ഇന്ത്യയുടെ പരമോന്നത നിയമോപദേഷ്ടാവായ അറ്റോർണി ജനറലിനെക്കുറിച്ച് പ്രതിപാദിക്കുന്ന അനുച്ഛേദം?", ["അനുച്ഛേദം 76", "അനുച്ഛേദം 148", "അനുച്ഛേദം 165", "അനുച്ഛേദം 352"], 0],
+      ["താഴെ പറയുന്നവയിൽ കൺകറന്റ് ലിസ്റ്റിൽ (Concurrent List) ഉൾപ്പെടുന്ന വിഷയം ഏത്?", ["പ്രതിരോധം", "പോലീസ്", "വിദ്യാഭ്യാസം", "റെയിൽവേ"], 2],
+      ["കൺകറന്റ് ലിസ്റ്റ് എന്ന ആശയം ഇന്ത്യൻ ഭരണഘടന കടമെടുത്തത് ഏത് രാജ്യത്തു നിന്നാണ്?", ["കാനഡ", "ഓസ്‌ട്രേലിയ", "അയർലൻഡ്", "ജർമ്മനി"], 1],
+      ["അവശിഷ്ടാധികാരങ്ങളിൽ (Residuary Powers) നിയമനിർമ്മാണം നടത്താനുള്ള അധികാരം ആർക്കാണ്?", ["സംസ്ഥാന നിയമസഭകൾ", "പാർലമെന്റ്", "സുപ്രീം കോടതി", "രാഷ്ട്രപതി"], 1]
+    ];
+
+    const qaList = [
+      ["ഭരണഘടനാ നിർമ്മാണ സമിതി രൂപീകൃതമായത് ഏത് പദ്ധതി പ്രകാരമാണ്?", "ക്യാബിനറ്റ് മിഷൻ (1946)"],
+      ["ഭരണഘടനാ നിർമ്മാണ സമിതിയുടെ ആദ്യ സമ്മേളനവും താൽക്കാലിക അധ്യക്ഷനും?", "1946 ഡിസംബർ 9 | ഡോ. സച്ചിദാനന്ദ സിൻഹ"],
+      ["ഭരണഘടനാ നിർമ്മാണ സമിതിയുടെ സ്ഥിരം അധ്യക്ഷൻ?", "ഡോ. രാജേന്ദ്ര പ്രസാദ് (1946 ഡിസം 11)"],
+      ["ഭരണഘടനാ നിർമ്മാണ സമിതിയുടെ ഉപദേഷ്ടാവ്?", "സർ ബി.എൻ. റാവു"],
+      ["ഡ്രാഫ്റ്റിംഗ് കമ്മിറ്റി അധ്യക്ഷനും രൂപീകരണ തീയതിയും?", "ഡോ. ബി.ആർ. അംബേദ്കർ (1947 ഓഗസ്റ്റ് 29)"],
+      ["ഭരണഘടന അംഗീകരിച്ച തീയതിയും നിലവിൽ വന്ന തീയതിയും?", "1949 നവംബർ 26 | 1950 ജനുവരി 26"],
+      ["ഭരണഘടന തയ്യാറാക്കാൻ എടുത്ത സമയം?", "2 വർഷം, 11 മാസം, 18 ദിവസം"],
+      ["ആമുഖത്തിന് അടിസ്ഥാനമായ 'ലക്ഷ്യപ്രമേയം' അവതരിപ്പിച്ചത് ആര്?", "ജവഹർലാൽ നെഹ്‌റു (1946 ഡിസം 13)"],
+      ["ആമുഖം ഭേദഗതി ചെയ്തത് എത്രാം ഭേദഗതിയിലൂടെ?", "42-ാം ഭേദഗതി (1976 — സോഷ്യലിസ്റ്റ്, മതേതരം, അഖണ്ഡത)"],
+      ["ആമുഖം ഭരണഘടനയുടെ ഭാഗമാണെന്ന് വിധിച്ച കേസ്?", "കേശവാനന്ദ ഭാരതി കേസ് (1973)"],
+      ["ഇന്ത്യയിലെ പൗരത്വം (കടമെടുത്ത രാജ്യം)?", "ഏകപൗരത്വം (ബ്രിട്ടൻ; Part II, Art 5–11)"],
+      ["പൗരത്വ നിയമങ്ങൾ നിർമ്മിക്കാൻ അധികാരം ആർക്കാണ്?", "പാർലമെന്റ് (Art 11; 1955 ആക്ട്)"],
+      ["'ഭരണഘടനയുടെ മാഗ്നാകാർട്ട' എന്നറിയപ്പെടുന്ന ഭാഗം?", "ഭാഗം III (മൗലികാവകാശങ്ങൾ — Art 12–35)"],
+      ["നിലവിൽ ഇന്ത്യൻ പൗരന്മാർക്ക് എത്ര മൗലികാവകാശങ്ങളുണ്ട്?", "6 (സ്വത്തവകാശം Art 300A ആക്കി)"],
+      ["അയിത്ത നിർമ്മാർജ്ജനം പ്രതിപാദിക്കുന്ന അനുച്ഛേദം?", "അനുച്ഛേദം 17"],
+      ["6–14 വയസ്സുള്ള കുട്ടികൾക്ക് നിർബന്ധിത വിദ്യാഭ്യാസം?", "അനുച്ഛേദം 21A (86-ാം ഭേദഗതി, 2002)"],
+      ["'ഭരണഘടനയുടെ ഹൃദയവും ആത്മാവും' എന്ന് അംബേദ്കർ വിശേഷിപ്പിച്ചത്?", "അനുച്ഛേദം 32"],
+      ["സുപ്രീം കോടതി പുറപ്പെടുവിക്കുന്ന റിട്ടുകൾ എത്ര?", "5 റിട്ടുകൾ (ഹേബിയസ് കോർപ്പസ്, മാൻഡമസ്, പ്രൊഹിബിഷൻ, സെർഷ്യോററി, ക്വോ വാറന്റോ)"],
+      ["അടിയന്തരാവസ്ഥയിൽ റദ്ദാക്കാൻ കഴിയാത്ത അനുച്ഛേദങ്ങൾ?", "അനുച്ഛേദം 20, അനുച്ഛേദം 21"],
+      ["നിർദ്ദേശക തത്വങ്ങൾ (DPSP) കടമെടുത്ത രാജ്യം?", "അയർലൻഡ് (Part IV, Art 36–51)"],
+      ["ഗ്രാമപഞ്ചായത്തുകളും ഏകീകൃത സിവിൽ കോഡും?", "Art 40 (പഞ്ചായത്ത്) | Art 44 (UCC)"],
+      ["മൗലിക കടമകൾ ശുപാർശ ചെയ്ത കമ്മിറ്റി?", "സ്വരൺ സിംഗ് കമ്മിറ്റി (42-ാം ഭേദഗതി 1976; USSR)"],
+      ["നിലവിൽ എത്ര മൗലിക കടമകളുണ്ട്?", "11 (11-ാമത്തേത് 86-ാം ഭേദഗതി 2002)"],
+      ["ഇന്ത്യൻ പാർലമെന്റിന്റെ 3 ഘടകങ്ങൾ?", "രാഷ്ട്രപതി, രാജ്യസഭ, ലോക്‌സഭ (Art 79)"],
+      ["കേരളത്തിൽ നിന്നുള്ള ലോക്‌സഭാംഗങ്ങളും രാജ്യസഭാംഗങ്ങളും?", "ലോക്‌സഭ: 20 | രാജ്യസഭ: 9"],
+      ["രാജ്യസഭയുടെ അധ്യക്ഷൻ ആരാണ്?", "ഉപരാഷ്ട്രപതി"],
+      ["രാഷ്ട്രപതിയെ ഇംപീച്ച് ചെയ്യുന്നതിനുള്ള അനുച്ഛേദം?", "അനുച്ഛേദം 61 (ഓർഡിനൻസ്: Art 123)"],
+      ["ഭരണഘടനാ ഭേദഗതി അനുച്ഛേദവും രാജ്യവും?", "അനുച്ഛേദം 368 (ദക്ഷിണാഫ്രിക്ക)"],
+      ["'മിനി കോൺസ്റ്റിറ്റ്യൂഷൻ' എന്നറിയപ്പെടുന്ന ഭേദഗതി?", "42-ാം ഭേദഗതി (1976)"],
+      ["സ്വത്തവകാശം നീക്കിയ ഭേദഗതി?", "44-ാം ഭേദഗതി (1978)"],
+      ["കൂറുമാറ്റ നിരോധന നിയമം (10-ാം പട്ടിക)?", "52-ാം ഭേദഗതി (1985)"],
+      ["പഞ്ചായത്തീരാജും നഗരപാലികയും നൽകിയ ഭേദഗതികൾ?", "73-ാം ഭേദഗതി (പഞ്ചായത്ത്) | 74-ാം ഭേദഗതി (മുനിസിപ്പാലിറ്റി)"],
+      ["വിദ്യാഭ്യാസ അവകാശം (Art 21A) ഉൾപ്പെടുത്തിയ ഭേദഗതി?", "86-ാം ഭേദഗതി (2002)"],
+      ["മന്ത്രിസഭ 15%-ൽ കൂടരുതെന്ന് നിജപ്പെടുത്തിയ ഭേദഗതി?", "91-ാം ഭേദഗതി (2003)"],
+      ["ത്രിതല പഞ്ചായത്തീരാജ് ശുപാർശ ചെയ്ത കമ്മിറ്റി?", "ബൽവന്ത് റായ് മേത്ത കമ്മിറ്റി (1957)"],
+      ["പഞ്ചായത്തീരാജ് ആദ്യമായി നടപ്പാക്കിയ സ്ഥലവും തീയതിയും?", "നാഗൗർ, രാജസ്ഥാൻ (1959 ഒക്ടോബർ 2)"],
+      ["ദേശീയ പഞ്ചായത്തീരാജ് ദിനം?", "ഏപ്രിൽ 24"],
+      ["ഗ്രാമസഭയും വനിതാ സംവരണവും അനുച്ഛേദങ്ങൾ?", "Art 243A (ഗ്രാമസഭ) | Art 243D (സംവരണം — കേരളത്തിൽ 50%)"],
+      ["പഞ്ചായത്തീരാജും നഗരപാലികയും പട്ടികകൾ?", "11-ാം പട്ടിക (29 വിഷയങ്ങൾ) | 12-ാം പട്ടിക (18 വിഷയങ്ങൾ)"],
+      ["തിരഞ്ഞെടുപ്പ് കമ്മീഷൻ അനുച്ഛേദവും ആദ്യ CEC-യും?", "Art 324 | സുകുമാർ സെൻ (1950 ജനുവരി 25)"],
+      ["പൊതുഖജനാവിന്റെ കാവൽക്കാരൻ?", "CAG (അനുച്ഛേദം 148)"],
+      ["ധനകാര്യ കമ്മീഷൻ അനുച്ഛേദവും ആദ്യ ചെയർമാനും?", "Art 280 | കെ.സി. നിയോഗി"],
+      ["ഇന്ത്യയുടെ പരമോന്നത നിയമോപദേഷ്ടാവ്?", "അറ്റോർണി ജനറൽ (Art 76)"],
+      ["UPSC, സംസ്ഥാന PSC അനുച്ഛേദം?", "അനുച്ഛേദം 315 (KPSC: 1956 നവംബർ 1)"],
+      ["അധികാര വിഭജനത്തിലെ 3 ലിസ്റ്റുകൾ ഏത് പട്ടികയിലാണ്?", "7-ാം പട്ടിക (7th Schedule)"],
+      ["യൂണിയൻ, സ്റ്റേറ്റ്, കൺകറന്റ് ലിസ്റ്റുകളിലെ വിഷയങ്ങൾ?", "യൂണിയൻ: 100 | സ്റ്റേറ്റ്: 61 | കൺകറന്റ്: 52"],
+      ["വിദ്യാഭ്യാസം, വനം എന്നിവ നിലവിൽ ഏത് ലിസ്റ്റിലാണ്?", "കൺകറന്റ് ലിസ്റ്റ് (42-ാം ഭേദഗതി വഴി മാറ്റി)"],
+      ["പ്രതിരോധം, റെയിൽവേ, ബാങ്കിംഗ് ഏത് ലിസ്റ്റിൽ?", "യൂണിയൻ ലിസ്റ്റ്"],
+      ["പോലീസ്, കൃഷി, പൊതുജനാരോഗ്യം ഏത് ലിസ്റ്റിൽ?", "സ്റ്റേറ്റ് ലിസ്റ്റ്"],
+      ["അവശിഷ്ടാധികാരങ്ങൾ (Art 248) ആർക്കാണ്?", "പാർലമെന്റിന് (കാനഡ)"]
+    ];
+
+    const state = { answers: {}, hideAns: false };
+    const mcqContainer = document.getElementById("mcqContainer");
+    const qaContainer = document.getElementById("qaContainer");
+    const scorePill = document.getElementById("scorePill");
+    const toggleAnsBtn = document.getElementById("toggleAnsBtn");
+
+    function renderMCQs() {
+      let correct = 0, attempted = 0;
+      mcqs.forEach((m, i) => {
+        if (state.answers[i] !== undefined) {
+          attempted++;
+          if (state.answers[i] === m[2]) correct++;
+        }
+      });
+      scorePill.textContent = `Score: ${correct} / ${attempted} (Total 25)`;
+
+      mcqContainer.innerHTML = mcqs.map(([q, opts, ans], i) => {
+        const chosen = state.answers[i];
+        const answered = chosen !== undefined;
+        return `
+          <div class="q-card">
+            <div class="q-title">${i + 1}. ${q}</div>
+            <div class="opts">
+              ${opts.map((o, idx) => {
+                let cls = "opt";
+                if (answered) {
+                  if (idx === ans) cls += " correct";
+                  else if (idx === chosen) cls += " wrong";
+                }
+                return `<button class="${cls}" ${answered ? "disabled" : ""} onclick="pick(${i}, ${idx})">${String.fromCharCode(65 + idx)}) ${o}</button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderQA() {
+      qaContainer.innerHTML = qaList.map(([q, a], idx) => `
+        <div class="qa-row">
+          <div><strong>${idx + 1}. ${q}</strong></div>
+          <div>→ <span class="ans-pill" onclick="this.classList.toggle('shown')">${a}</span></div>
+        </div>
+      `).join("");
+    }
+
+    window.pick = function(i, idx) { state.answers[i] = idx; renderMCQs(); };
+    window.resetQuiz = function() { state.answers = {}; renderMCQs(); };
+    window.toggleHideAnswers = function() {
+      state.hideAns = !state.hideAns;
+      document.body.classList.toggle("hide-ans", state.hideAns);
+      toggleAnsBtn.textContent = state.hideAns ? "🙈 Hide Q&A Answers: ON" : "🙈 Hide Q&A Answers: OFF";
+      if (!state.hideAns) document.querySelectorAll(".ans-pill.shown").forEach(e => e.classList.remove("shown"));
+    };
+    window.downloadSelf = function() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Indian_Constitution_PSC_MCQs_and_QA.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    };
+
+    renderMCQs();
+    renderQA();
+  </script>
+</body>
+</html>
